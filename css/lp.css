@@ -261,9 +261,13 @@ h3 {
     line-height: 1.2;
 }
 
-h3,
+h3 {
+    font-weight: 700;
+    font-style: normal;
+}
+
 li {
-    font-weight: 300;
+    font-weight: 500;
     font-style: normal;
 }
 
@@ -989,7 +993,7 @@ footer {
     }
 
     .share ul li {
-        font-weight: 300;
+        font-weight: 500;
         width: 85%;
         margin: 0 auto;
     }
@@ -1197,6 +1201,11 @@ main p a:not(.btn) {
     text-decoration: underline;
     text-underline-offset: 3px;
 }
+/* 新指摘の修正: FVの行末のはみ出し防止と、アンカー着地時の固定メニューとの重なり防止 */
+.main-visual p, .hero-service, .hero-note { text-wrap: balance; }
+@media screen and (max-width: 768px) {
+    section, .sentence { scroll-margin-top: 84px; }
+}
 @media screen and (max-width: 768px) {
     /* FVを全体の余白リズムに合わせ、内容量で高さを決める */
     .main-visual {
@@ -1204,5 +1213,39 @@ main p a:not(.btn) {
         min-height: 0;
         padding-top: 4rem;
         padding-bottom: 4rem;
+    }
+}
+
+/* ===== 2026-12-09 余白・ボタン統一（ボイスセクション基準） ===== */
+.main-visual .hero-cta {
+    padding-left: 10%;
+    padding-right: 10%;
+}
+
+.tab p,
+.voice-teaser p {
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .for-you,
+    .about-mind,
+    .pricing {
+        padding-left: 2%;
+        padding-right: 2%;
+    }
+
+    .voice-teaser li {
+        width: 76%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .faq .accordion-wrap {
+        width: 78%;
+    }
+
+    .main-visual.mobile .mv-h1 {
+        font-size: 3.2rem;
     }
 }
