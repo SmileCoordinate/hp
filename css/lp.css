@@ -111,7 +111,6 @@ textarea {
 
 
 body .bg {
-    border-radius: 15rem;
     background: radial-gradient(49.19% 88.28% at 72.99% 113.54%, rgba(255, 255, 255, 0.2) 0%, rgba(93, 227, 236, 0.1679) 59.78%, rgba(93, 227, 236, 0) 100%), linear-gradient(54.57deg, #c3e060 8.59%, rgba(185, 91, 230, 0) 80.49%), radial-gradient(118.75% 118.75% at 96.65% 74.22%, #cf8c90 0%, rgba(48, 158, 230, 0) 73.91%), radial-gradient(114.51% 155.86% at 9.82% 10.94%, rgba(255, 85, 85, 0.7) 0%, rgba(255, 85, 85, 0.147) 61.98%, #bdc01c 100%, #F2F5FA);
     position: fixed;
     width: 45vmin;
@@ -138,8 +137,6 @@ body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     position: relative;
-    margin: 0;
-    padding: 0;
     display: flex;
     width: 100%;
     color: var(--text);
@@ -254,6 +251,8 @@ h3 {
     width: fit-content;
     margin: 0 auto;
     text-align: center;
+    font-weight: 700;
+    font-style: normal;
 }
 
 .service h3 span {
@@ -261,14 +260,11 @@ h3 {
     line-height: 1.2;
 }
 
-h3 {
-    font-weight: 700;
-    font-style: normal;
-}
-
 li {
     font-weight: 500;
     font-style: normal;
+    width: fit-content;
+    list-style: none;
 }
 
 h4 {
@@ -291,11 +287,6 @@ p {
 ul,
 ol {
     margin: 0 auto;
-}
-
-li {
-    width: fit-content;
-    list-style: none;
 }
 
 a {
@@ -404,6 +395,7 @@ main .tab--four-img:nth-of-type(2) {
     align-items: center;
     position: relative;
     z-index: 1;
+    margin-top: 2.8rem;
 }
 
 .bgfont_h2 span {
@@ -467,7 +459,6 @@ section,
     height: 100svh;
     padding-top: 20vmin;
     margin-left: 10%;
-    z-index: -1;
 }
 .main-visual p {
     width: 100%;
@@ -493,10 +484,6 @@ section,
 }
 
 /* About Us セクション */
-.sentence {
-    align-content: center;
-}
-
 .top .sentence h2 {
     font-size: clamp(2.4rem, 1.561rem + 1.03vw, 2.8rem);
     margin: 0 auto;
@@ -622,7 +609,6 @@ section,
     height: 60px;
     color: var(--text);
     background: linear-gradient(0deg, rgb(207, 252, 255, 0.3) 0%, rgb(192, 252, 109, 0.2) 100%);
-    border: none;
     border-radius: 45px;
     border: 1px solid var(--sub);
     box-shadow: 0px 2px 4px 0px rgba(46, 46, 46, 0.5);
@@ -722,6 +708,8 @@ footer {
         width: 5px;
         height: 10px;
     }
+
+    .main-visual .img--start { width: 18vmin; bottom: 3%; }
 }
 
 @media screen and (max-width: 600px) {
@@ -783,7 +771,6 @@ footer {
     h3 {
         font-size: clamp(1.8rem, 1.571rem + 1.14vw, 2rem);
         left: 0;
-        margin: 0 auto;
     }
     .service h3 span {
         font-size: 1.6rem;
@@ -804,14 +791,11 @@ footer {
     p {
         font-size: clamp(1.4rem, 1.171rem + 1.14vw, 1.6rem);
         width: 80%;
-        line-height: 2;
     }
 
     a {
         font-weight: 400;
         color: var(--accent);
-        padding: .25rem .5rem;
-        transition: all 0.3s ease;
     }
 
     a:hover {
@@ -840,8 +824,6 @@ footer {
 
     .bgfont_h2::before {
         top: -95%;
-        left: -10%;
-        opacity: 0.45;
     }
 
     .share .bgfont_h2::before {
@@ -891,12 +873,6 @@ footer {
         right: -15%;
     }
 
-    .top-img--two {
-        width: 25vmin;
-        bottom: 0%;
-        right: -11%;
-    }
-
     .main--top--img {
         width: 80%;
         position: fixed;
@@ -912,9 +888,7 @@ footer {
         width: 100%;
         margin: 0 auto;
         border-radius: 0;
-        background: rgba(245, 245, 245, 0.2);
         -webkit-backdrop-filter: blur(3px);
-        backdrop-filter: blur(15px);
         background: none;
         border: none;
         box-shadow: none;
@@ -1010,19 +984,11 @@ footer {
     }
 
     .voice::after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
         width: calc(100% - 10px);
         height: calc(100% - 10px);
         border-image-source: repeating-linear-gradient(45deg, #fff 0, #fff 3px, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 6px);
         border-width: 10px;
         border-image-slice: 10;
-        border-image-repeat: round;
-        border-style: solid;
-        z-index: -1;
         display: none;
     }
 
@@ -1128,27 +1094,13 @@ footer {
         margin: 0 auto;
     }
 
-    .main-visual p {
-        width: 100%;
-    }
-
     .img--start {
-        width: 30vmin;
         left: 25%;
         bottom: 0;
     }
 }
 
 
-@media screen and (max-width: 1299px) {
-    body::before {
-        border-bottom: none;/* mobile tab */
-    }
-    body::after {
-        border-left: 1px solid var(--hover);
-        border-bottom: 1px solid var(--hover);
-    }
-}
 /*== Hero CTA / Voice teaser / Sticky CTA (2026-11-26) ==*/
 .main-visual { z-index: 1; }
 .hero-service { margin-top: 1.2rem; font-weight: 600; }
@@ -1169,11 +1121,14 @@ footer {
     .main-visual { height: auto; min-height: 65svh; padding-bottom: 3rem; }
     .hero-cta { align-items: stretch; }
     .hero-cta a { font-size: 1.6rem; text-align: center; }
+    body::before {
+        border-bottom: none;/* mobile tab */
+    }
+    body::after {
+        border-left: 1px solid var(--hover);
+        border-bottom: 1px solid var(--hover);
+    }
 }
-@media screen and (min-width: 1300px) {
-    .main-visual .img--start { width: 18vmin; bottom: 3%; }
-}
-
 /* ===== 料金・メニュー（2026-12-09 根本シート回答の反映） ===== */
 .pricing { padding: 4rem 1.5rem; max-width: 880px; margin: 0 auto; }
 .pricing-lead { text-align: center; font-weight: 700; margin-bottom: 2rem; }
@@ -1192,10 +1147,6 @@ footer {
 .for-you-list, .mind-list { margin: 1.5rem 0; padding-left: 1.25rem; line-height: 2; }
 .flow-detail { max-width: 880px; margin: 2rem auto 0; padding: 0 1.5rem; line-height: 1.9; }
 /* FV統一: 見出し装飾の余白と本文リンク */
-.bgfont_h2 {
-    margin-top: 2.8rem;
-}
-
 main p a:not(.btn) {
     color: var(--text);
     text-decoration: underline;
@@ -1205,8 +1156,6 @@ main p a:not(.btn) {
 .main-visual p, .hero-service, .hero-note { text-wrap: balance; }
 @media screen and (max-width: 768px) {
     section, .sentence { scroll-margin-top: 84px; }
-}
-@media screen and (max-width: 768px) {
     /* FVを全体の余白リズムに合わせ、内容量で高さを決める */
     .main-visual {
         height: auto;
@@ -1215,7 +1164,6 @@ main p a:not(.btn) {
         padding-bottom: 4rem;
     }
 }
-
 /* ===== 2026-12-09 余白・ボタン統一（ボイスセクション基準） ===== */
 .main-visual .hero-cta {
     padding-left: 10%;
@@ -1249,7 +1197,6 @@ main p a:not(.btn) {
         font-size: 3.2rem;
     }
 }
-
 /* ===== プレビュー：方向性A（余白広め・ミニマル）＋アニメーション追加 ===== */
 .tab {
     padding-top: 88px;
