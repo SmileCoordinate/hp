@@ -220,6 +220,7 @@ body::after {
 /*==== text */
 h1, .mv-h1 {
     font-size: clamp(3.4rem, 2.48rem + 4.6vw, 8rem);
+    line-height: normal;
     font-family: "Dongle", sans-serif;
     font-weight: 400;
     font-style: normal;
@@ -415,7 +416,7 @@ main .tab--four-img:nth-of-type(2) {
     position: absolute;
     width: fit-content;
     transform: rotate(-10deg);
-    top: -50%;
+    top: -115%;
     left: -10%;
     color: var(--accent);
     opacity: 0.45;
@@ -834,7 +835,7 @@ footer {
     }
 
     .bgfont_h2::before {
-        top: -25%;
+        top: -95%;
         left: -10%;
         opacity: 0.45;
     }
@@ -1147,11 +1148,11 @@ footer {
 /*== Hero CTA / Voice teaser / Sticky CTA (2026-11-26) ==*/
 .main-visual { z-index: 1; }
 .hero-service { margin-top: 1.2rem; font-weight: 600; }
-.hero-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 0.8rem; margin-top: 1.6rem; position: relative; z-index: 2; }
-.hero-cta a { display: inline-block; padding: 0.9rem 1.4rem; border-radius: 999px; text-decoration: none; font-size: 1.5rem; line-height: 1.4; }
+.hero-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; margin-top: 1.6rem; position: relative; z-index: 2; }
+.hero-cta a { display: inline-block; padding: 1rem 2rem; border-radius: 999px; text-decoration: none; font-size: 1.6rem; line-height: 1.4; }
 .hero-cta-main { background: var(--text); color: var(--bg); }
 .hero-cta-line { background: var(--sub); color: var(--text); border: 2px solid #06c755; }
-.hero-note { margin-top: 1.2rem; font-size: 1.3rem; }
+.hero-note { margin-top: 1.2rem; font-size: clamp(1.4rem, 1.36rem + 0.2vw, 1.6rem); }
 .hero-note a { color: var(--text); text-decoration: underline; }
 .voice-teaser { max-width: 72rem; margin: 0 auto; padding: 2rem 1rem; }
 .voice-teaser ul { list-style: none; display: grid; gap: 1rem; margin-top: 1.2rem; }
@@ -1163,7 +1164,7 @@ footer {
 @media screen and (max-width: 1299px) {
     .main-visual { height: auto; min-height: 65svh; padding-bottom: 3rem; }
     .hero-cta { align-items: stretch; }
-    .hero-cta a { font-size: 1.4rem; text-align: center; }
+    .hero-cta a { font-size: 1.6rem; text-align: center; }
 }
 @media screen and (min-width: 1300px) {
     .main-visual .img--start { width: 18vmin; bottom: 3%; }
@@ -1186,3 +1187,22 @@ footer {
 .for-you, .about-mind { padding: 4rem 1.5rem; max-width: 880px; margin: 0 auto; }
 .for-you-list, .mind-list { margin: 1.5rem 0; padding-left: 1.25rem; line-height: 2; }
 .flow-detail { max-width: 880px; margin: 2rem auto 0; padding: 0 1.5rem; line-height: 1.9; }
+/* FV統一: 見出し装飾の余白と本文リンク */
+.bgfont_h2 {
+    margin-top: 2.8rem;
+}
+
+main p a:not(.btn) {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+@media screen and (max-width: 768px) {
+    /* FVを全体の余白リズムに合わせ、内容量で高さを決める */
+    .main-visual {
+        height: auto;
+        min-height: 0;
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+    }
+}
