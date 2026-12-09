@@ -72,7 +72,7 @@
   <link rel="stylesheet" href="css/lp.css">
   <link rel="stylesheet" href="css/form.css" media="print" onload="this.onload=null;this.removeAttribute('media');">
   <link rel="stylesheet" href="css/card.css" media="print" onload="this.onload=null;this.removeAttribute('media');">
-  <link rel="stylesheet" href="css/acdion.css" media="print" onload="this.onload=null;this.removeAttribute('media');">
+  <link rel="stylesheet" href="css/accordion.css" media="print" onload="this.onload=null;this.removeAttribute('media');">
   <link rel="stylesheet" href="css/modal.css" media="print" onload="this.onload=null;this.removeAttribute('media');">
   <!-- JS -->
   <script src="js/form.js" defer></script>
@@ -85,7 +85,151 @@
 <body class="top">
   <div class="mobile-bg mobile"></div>
   <div id="stalker" class="pc"></div>
-  <div id="header-placeholder"></div>
+  <!-- parts:header -->
+<header>
+<!-- SP Menu-->
+<div id="navArea" class="mobile">
+  <img src="./img/logo.webp" alt="Smile Coordinate ロゴ" class="nav-img" loading="lazy">
+    <nav>
+        <div class="inner">
+            <ul>
+                <li class="bgfont_h2" data-en="Home">
+                    <a href="#tab--one">
+                        とっぷ
+                    </a>
+                </li>
+                <li class="bgfont_h2" data-en="About">
+                    <a href="#tab--tow">
+                        私たちについて
+                    </a>
+                </li>
+                <li class="bgfont_h2" data-en="Service">
+                    <a href="#tab--three">
+                        提供しているもの
+                    </a>
+                </li>
+                <li class="bgfont_h2" data-en="Policy">
+                    <a href="#tab--four">
+                        不安や悩みの共有
+                    </a>
+                </li>
+                <li class="bgfont_h2" data-en="Contact">
+                    <a href="#tab--five">
+                        お問い合わせ
+                    </a>
+                </li>
+				</ul>
+            <ul class="manu_p">
+              <li class="bgfont_h2" data-en="Q&A">
+                <a href="#tab--six">
+                      よくある質問
+                  </a>
+              </li>
+              <li class="bgfont_h2" data-en="Voice">
+                  <a href="#tab--seven">
+                        みんなの感想
+                    </a>
+                </li>
+                <li class="bgfont_h2" data-en="公式LINE">
+                    <a href="https://lin.ee/LvQJ1Rt">
+                        <img src="img/line-icon.webp" alt="公式LINE" loading="lazy">
+                        <span>
+                          こちらからもお気軽にお問い合わせください。
+                        </span>
+                    </a>
+                  </li>
+        </ul>
+    </div>
+</nav>
+        <div class="toggle_btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    <div id="mask"></div>
+</div>
+
+<!-- PC menu -->
+<div class="navigation pc">
+  <ul>
+      <img src="./img/logo.webp" alt="Smile Coordinate ロゴ" loading="lazy">
+      <li class="list active">
+        <a href="#tab--one">
+          <span class="icon">
+            <ion-icon name="home-outline"></ion-icon>
+          </span>
+          <span class="title">とっぷ</span>
+        </a>
+      </li>
+      <li class="list">
+        <a href="#tab--tow">
+          <span class="icon">
+            <ion-icon name="person-circle-outline"></ion-icon>
+          </span>
+          <span class="title">私たちについて</span>
+        </a>
+      </li>
+      <li class="list">
+        <a href="#tab--three">
+          <span class="icon">
+            <ion-icon name="tv-outline"></ion-icon>
+          </span>
+          <span class="title">提供しているもの</span>
+        </a>
+      </li>
+      <li class="list">
+        <a href="#tab--four">
+          <span class="icon">
+            <ion-icon name="id-card-outline"></ion-icon>
+          </span>
+          <span class="title">不安や悩みの共有</span>
+        </a>
+      </li>
+      <li class="list">
+        <a href="#tab--five">
+          <span class="icon">
+            <ion-icon name="mail-outline"></ion-icon>
+        </span>
+          <span class="title">お問い合わせ</span>
+        </a>
+      </li>
+      <li class="list">
+        <a href="#tab--six">
+          <span class="icon">
+            <ion-icon name="help-circle-outline"></ion-icon>
+        </span>
+          <span class="title">よくある質問</span>
+        </a>
+      </li>
+      <li class="list">
+        <a href="#tab--seven">
+          <span class="icon">
+            <!--<ion-icon name="mic-outline"></ion-icon>-->
+            <ion-icon name="star-outline"></ion-icon>
+        </span>
+          <span class="title">みなさまの感想</span>
+        </a>
+      </li>
+      <!--<li class="list">
+        <div class="nav-bot">
+          <span class="icon">
+            <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+        </span>
+        <span class="title">チャットボット</span>
+        <span onclick="toggleChatWindow()" class="title">チャットボット</span>
+        </div>
+      </li>-->
+    </ul>
+  </div>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@7.1.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@7.1.2/dist/ionicons/ionicons.js"></script>
+
+<script src="js/nav.js"></script>
+<script src="js/security.js"></script>
+</header>
+<!-- header END -->
+<!-- /parts:header -->
   <!-- Main Visual -->
   <div class="main-visual fade_bottom pc" id="tab--top">
       <h1>Smile Coordinate</h1>
@@ -1140,7 +1284,21 @@
         </div>
       </div>
     </section>
-    <div id="footer-placeholder"></div>
+    <!-- parts:footer -->
+<!-- Footer -->
+<footer>
+    <div class="foot">&copy; <span id="year"></span>
+        Smile Coordinate
+    </div>
+    <script>
+        function toggleAccordion(element) {
+            element.classList.toggle("active");
+        }
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</footer>
+<!-- /parts:footer -->
   </main>
   <div class="sticky-cta mobile">
     <a href="#tab--five">無料相談（30分）に申し込む</a>
