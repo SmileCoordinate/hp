@@ -148,3 +148,9 @@ li {
 
 
 }
+
+/* Phase2: CTA配置（TOPの申込フォームへ） */
+.contents-cta {
+    text-align: center;
+    padding: 2.4rem 0 3.2rem;
+}

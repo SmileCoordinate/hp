@@ -74,7 +74,6 @@
   <link rel="stylesheet" href="css/modal.css" media="print" onload="this.onload=null;this.removeAttribute('media');">
   <link rel="stylesheet" href="css/contets.css" media="print" onload="this.onload=null;this.removeAttribute('media');">
   <!-- JS -->
-  <script src="js/form.js" defer></script>
   <script src="js/accordion.js" defer></script>
   <script src="js/modal.js" defer></script>
   <script src="js/cursor.js" defer></script>
@@ -84,7 +83,7 @@
   <div id="stalker" class="pc"></div>
   <!-- Main Visual -->
   <header>
-    <a href="#tab--five" class="contents-form">
+    <a href="index.html#tab--five" class="contents-form">
       ▼ 申し込みへ進む ▼
     </a>
     <img src="./img/logo.webp" alt="Smile Coordinate ロゴ" loading="lazy" style="width: 5em;">
@@ -226,7 +225,7 @@
     </section>
 
     <!-- About Section tow -->
-    <section class="fade_bottom about-us" id="tab--three">
+    <section class="fade_bottom about-us" id="tab--three-b">
       <h2 class="bgfont_h2" data-en="to obtain">
         得られる変化
       </h2>
@@ -291,6 +290,9 @@
       </p>
 
     </section>
+    <div class="contents-cta">
+      <a href="index.html#tab--five" class="btn">無料相談（30分）に申し込む</a>
+    </div>
 
     <!-- プラン詳細 -->
     <section class="fade_bottom share" id="tab--four">
@@ -341,340 +343,11 @@
       </p>
 
     </section>
+    <div class="contents-cta">
+      <a href="index.html#tab--five" class="btn">無料相談（30分）に申し込む</a>
+    </div>
 
-    <!-- contact -->
-    <section class="fade_bottom contact" id="tab--five">
-      <h2 class="bgfont_h2" data-en="Contact">
-        お申し込みフォーム
-      </h2>
-      <p>
-        マインドリフレーミングは下記からお申し込みいただけます✨
-        <br>
-        申し込み後に自動返信メールが届きますので、折り返しの連絡まで少々お待ちください。
-        <br>
-        ※お問い合わせいただいた内容は、大切に保管し、1カ月間安全に管理いたします。
-        <span class="line-break"></span>
-        <b>【ご注意いただきたいこと】</b>
-        <br>
-        ※ご連絡用のアドレスは、必ず受信できるメールアドレスをご入力ください。
-      </p>
 
-      <!-- フォーム（そのまま使える） -->
-      <form id="contactForm" class="contact-form"
-        action="https://script.google.com/macros/s/AKfycbzoUuy55Qp_68KMrDZvPYddua90275SJF7a26y8Omnzj1MrY3_dGPnNUz8sSSpSeLE6/exec"
-        method="POST">
-
-        <div class="form-field col align-center">
-          <h3>
-            申し込み
-          </h3>
-          <div class="radio-group">
-            <label>
-              <input type="radio" name="inquiryType" value="マインドリフレーミング申込" required> 申し込み
-            </label>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-col">
-            <div class="form-field col x-50">
-              <input type="text" id="name" name="name" class="input-text" required>
-              <label for="name" class="label">お名前 <span>必須</span></label>
-            </div>
-            <div class="form-field col x-50">
-              <input type="text" id="name_furigana" name="name_furigana" class="input-text" autocomplete="off"
-                required />
-              <label for="name_furigana" class="label">ふりがな <span>必須</span></label>
-            </div>
-            <div class="form-field col x-50">
-              <input type="email" id="email" name="email" class="input-text" required>
-              <label for="email" class="label">メールアドレス <span>必須</span></label>
-            </div>
-          </div>
-
-          <div class="form-field col x-100">
-            <textarea id="message" name="message" class="input-text"></textarea>
-            <label for="message" class="label label-text">伝えておきたいことがあれば入力してください</label>
-          </div>
-        </div>
-
-        <div class="form-field col align-center">
-          <label>
-            <p>
-              <input type="checkbox" name="consent" value="同意する" required>
-              当サイトをご利用の際は、
-              <a href="#" class="button" data-modal="modal--third">SitePolicy</a>
-              をご確認ください。
-            </p>
-          </label>
-          <button type="submit" class="submit-btn">送信</button>
-        </div>
-      </form>
-
-      <!-- modal -->
-      <div class="modal-overlay"></div>
-      <div class="modal" id="modal--third">
-        <button class="close">&times;</button>
-        <!-- Privacy Policy -->
-        <h2>
-          プライバシーポリシー
-        </h2>
-        <p>
-          当サイトはSmile Coordinate（以下、当社と記載）が提供しています。
-          当社では、お客様のプライバシーを尊重し、安心してサービスをお受けいただくために、
-          以下の通り個人情報の保護に関する法律およびその他の法令を遵守し、個人情報の保護に努めます。
-        </p>
-
-        <ul>
-          <h3>
-            <span>1,</span>個人情報の取得・利用について
-          </h3>
-          <p>
-            当社では、以下の目的のため、お客様からお知らせいただいた氏名、住所、
-            電話番号、メールアドレスなどの情報を利用させていただきます。
-          </p>
-          <li>
-            ・お客様から当社へいただいたお問い合わせに関するご連絡のため
-          </li>
-          <li>
-            ・各種サービスのお申し込み・ご請求・お支払いなどの確認のため
-          </li>
-          <li>
-            ・各種サービスで使用するためにお客様にお渡しする教材や資料の作成のため
-          </li>
-          <li>
-            ・各種サービスで使用する教材や資料などの送付のため
-          </li>
-          <li>
-            ・当社の商品・サービスに関するアンケート調査のため
-          </li>
-
-          <h3>
-            <span>2,</span>個人情報の管理について
-          </h3>
-          <p>
-            当社は、個人情報の正確性を保ち、また、個人情報の紛失、破壊、改ざん及び漏えいを防止するため、
-            不正アクセスに対する適正な情報セキュリティ対策などの必要な対策を講じ、これを安全に管理いたします。
-          </p>
-
-          <h3>
-            <span>3,</span>第三者への提供について
-          </h3>
-          <p>
-            当社は、お客様よりお預かりした個人情報を適切に管理し、次のいずれかに該当する場合を除き、
-            個人情報を第三者に開示いたしません。
-          </p>
-          <li>
-            ・お客様の同意がある場合
-          </li>
-          <li>
-            ・お客様が希望されるサービスを行なうために当社が業務を委託する業者に対して開示する場合
-          </li>
-          <li>
-            ・法令に基づき開示することが必要である場合
-          </li>
-
-          <h3>
-            <span>4,</span>個人情報の開示・訂正・削除について
-          </h3>
-          <p>
-            個人情報をお知らせいただきましたお客様は、いつでも当社に対して、当社が有している
-            ご本人の個人情報をご本人のみに開示するよう求めることができます。
-            開示の結果、当該個人情報に誤りがある場合は、当社に対して当該個人情報の訂正または削除を
-            要求することができます。
-            <br>
-            当社では、お客様からの要求に従い適切な措置を速やかに行います。
-            その他、お客様のプライバシー保護に関して疑問・質問・ご要望などございましたら、
-            お問い合わせフォームよりいつでもご連絡ください。誠意をもって対応することをお約束いたします。
-          </p>
-        </ul>
-      </div>
-
-      <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
-      <!-- modal -->
-      <div id="thanksModal" class="modal">
-        <div class="modal-content">
-          <span class="close">&times;</span>
-          <p>
-            お申し込みありがとうございます♪
-            <br>
-            確認できましたら折り返しご連絡いたしますので、返信まで1日～2日ほどお待ちください😊
-            <br>
-            もし宜しければ、公式LINEのご登録もお願いいたします♪
-            <br>
-            ※入力いただいたアドレス宛に、自動返信メールと返信の連絡をお送りしますので、ご確認お願いいたします。
-          </p>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- FAQ -->
-    <section class="fade_bottom faq" id="tab--six">
-      <h2 class="bgfont_h2" data-en="Q&A">
-        よくある質問
-      </h2>
-      <!-- accordion -->
-      <div class="accordion-wrap">
-        <div class="accordion-item">
-          <h3 class="accordion-header">
-            初回は無料で受けられますか？
-            <ion-icon class="fa fa-angle-down" name="chevron-forward-outline"></ion-icon>
-          </h3>
-        </div>
-        <div class="accordion-text">
-          <p>
-            はい、無料相談を初回としてご案内しています！
-            <span class="line-break"></span>
-            基本は30分ですが、
-            事前に「お悩みの共有や講座、セミナー」などにご参加をしてくださった方は、
-            <b>
-              毎月先着3名様限定
-            </b>
-            で、
-            <b>
-              約1時間
-            </b>
-            の無料セッションを受けていただけます。
-          </p>
-        </div>
-      </div>
-
-      <div class="accordion-wrap">
-        <div class="accordion-item">
-          <h3 class="accordion-header">
-            どんな人に向いていますか？
-            <ion-icon class="fa fa-angle-down" name="chevron-forward-outline"></ion-icon>
-          </h3>
-        </div>
-        <div class="accordion-text">
-          <p>
-            自分をもっと深く理解したい方、無意識の思い込みに気づいて変わりたい方、自己肯定感を高めたい方におすすめです。
-            <br>
-            特に、<b>「これまで自己啓発を試してもピンとこなかった」「無理なく自然に変わりたい」</b>という方に合っています。
-          </p>
-        </div>
-      </div>
-
-      <div class="accordion-wrap">
-        <div class="accordion-item">
-          <h3 class="accordion-header">
-            どれくらいの期間で変化を感じられますか？
-            <ion-icon class="fa fa-angle-down" name="chevron-forward-outline"></ion-icon>
-          </h3>
-        </div>
-        <div class="accordion-text">
-          <p>
-            早い方で初回から<b>「気持ちがラクになった」「考え方が柔らかくなった」</b>と実感されることもあります。
-            <br>
-            大きな変化を日常に根づかせるには、3ヶ月～6ヶ月くらいを目安にお考えください。
-          </p>
-        </div>
-      </div>
-
-      <div class="accordion-wrap">
-        <div class="accordion-item">
-          <h3 class="accordion-header">
-            セッションはどのように進みますか？
-            <ion-icon class="fa fa-angle-down" name="chevron-forward-outline"></ion-icon>
-          </h3>
-        </div>
-        <div class="accordion-text">
-          <p>
-            対話を通して、無意識の思考パターンや感情に気づくサポートをします。
-            <br>
-            押し付けや無理な誘導は一切ありません。あなたのペースを尊重しながら、一緒に整理・再構築していきます。
-          </p>
-        </div>
-      </div>
-
-      <div class="accordion-wrap">
-        <div class="accordion-item">
-          <h3 class="accordion-header">
-            どんなことを相談していいですか？
-            <ion-icon class="fa fa-angle-down" name="chevron-forward-outline"></ion-icon>
-          </h3>
-        </div>
-        <div class="accordion-text">
-          <p>
-            相談するテーマは決まっていないので、
-            <br>
-            <b>仕事、人間関係、子育て・教育、自己理解、感情整理</b>など、自由に相談したいことをご相談ください。
-            <br>
-            具体的な悩みがなくても、<b>「なんとなくモヤモヤする」</b>といった状態からスタートしてOKです。
-          </p>
-        </div>
-      </div>
-
-      <div class="accordion-wrap">
-        <div class="accordion-item">
-          <h3 class="accordion-header">
-            具体的にどんな変化がありますか？
-            <ion-icon class="fa fa-angle-down" name="chevron-forward-outline"></ion-icon>
-          </h3>
-        </div>
-        <div class="accordion-text">
-          <p>
-            たとえば、こんな変化があります。
-            <br>
-            ✔ 「断れない」が口ぐせだった自分が、自然と「ノー」と言えるように
-            <span class="line-break"></span>
-            ✔ 失敗を恐れて動けなかったけれど、「やってみようかな」と思えるように
-            <span class="line-break"></span>
-            ✔ 他人と比べて落ち込んでいた自分から、自分らしさで前に進めるように
-          </p>
-        </div>
-      </div>
-
-    </section>
-    <!-- voice -->
-    <section class="fade_bottom voice" id="tab--seven">
-      <h3 class="bgfont_h2" data-en="Voice">
-        感想
-      </h3>
-      <p>
-        感じた変化や気づきは、人それぞれ。
-        <span class="line-break"></span>
-        だけど、どの感想にも
-        「ちゃんと自分と向き合えたこと」や
-        「少しずつでも前に進めた実感」が詰まっています✨
-        <span class="line-break"></span>
-        迷っている方には、きっとヒントになると思います。
-        <br>
-        ぜひ、みなさんのリアルな感想をご覧ください♪（過去にお申し込みいただいた方の、感想の一部を掲載しています。）
-      </p>
-      <ul>
-        <li>
-          <b>
-            Fさん｜自分を許せるようになった
-          </b>
-          <br>
-          ずっと「もっと頑張らなきゃ」と追い詰めていた自分に、初めて「それでもよかったんだ」と言ってあげられました。
-          <br>
-          無意識に自分を責めるクセに気づけたことで、心に余白ができた感じがします。（30代・女性）
-        </li>
-        <li>
-          <b>
-            Nさん｜行動するハードルが下がった
-          </b>
-          <br>
-          以前は何かを始めるにもすごく怖くて動けなかったのに、セッションを重ねるうちに「小さくやってみよう」と思えるようになりました。
-          <br>
-          最近は失敗を恐れすぎず、挑戦を楽しめるようになってきています。（40代・男性）
-        </li>
-        <li>
-          <b>
-            Sさん｜人間関係に変化が
-          </b>
-          <br>
-          いつも他人の目を気にして本音を言えなかった私が、少しずつですが「自分の気持ちを伝える」というチャレンジができるようになりました。
-          <br>
-          気を使いすぎて疲れる関係が減り、今では以前よりもすごく心がすごくラクに人と関われるようになりました。（30代・女性）
-        </li>
-        などなど
-      </ul>
-
-    </section>
     <!-- Footer -->
     <footer>
       <div class="img">
