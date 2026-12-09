@@ -146,11 +146,30 @@ li {
         border-radius: 0;
     }
 
+    .sentence {
+        padding: 5em 0;
+    }
+
 
 }
 
 /* Phase2: CTA配置（TOPの申込フォームへ） */
 .contents-cta {
     text-align: center;
-    padding: 2.4rem 0 3.2rem;
+    padding: 3.2rem 0 6.4rem;
+    position: relative;
+    z-index: 1;
+}
+/* 末尾CTAと重ならないよう、フッターは通常フローにする */
+footer {
+    position: static;
+    margin-top: 1.6rem;
+}
+.contents-cta .btn {
+    width: min(320px, 86vw);
+    font-size: 1.8rem;
+}
+
+.contents-cta .btn::after {
+    width: calc(100% - 15px);
 }
