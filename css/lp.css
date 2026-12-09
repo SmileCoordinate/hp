@@ -218,7 +218,7 @@ body::after {
 }
 
 /*==== text */
-h1 {
+h1, .mv-h1 {
     font-size: clamp(3.4rem, 2.48rem + 4.6vw, 8rem);
     font-family: "Dongle", sans-serif;
     font-weight: 400;
@@ -933,7 +933,7 @@ footer {
         filter: blur(2px);
     }
 
-    .main-visual h1 {
+    .main-visual h1, .main-visual .mv-h1 {
         margin: 0 auto;
         width: 80%;
     }
@@ -1090,7 +1090,7 @@ footer {
         margin: 0 auto;
     }
 
-    h1 {
+    h1, .mv-h1 {
         line-height: 0.8;
     }
 
