@@ -27,11 +27,12 @@
 
 .navigation:hover {
    width: 300px;
+   background: linear-gradient(300deg, rgb(197, 243, 248), rgb(238, 252, 233) 22%, rgb(205, 250, 211) 38%, rgb(255, 255, 255) 74%, rgb(252, 214, 232) 100%);
 }
 .navigation ul {
    display: block;
    position: absolute;
-   top: 20vmin;
+   top: 14vmin;
    left: 10%;
    width: 100%;
 }
@@ -106,6 +107,9 @@
 .navigation ul li .nav-bot .icon ion-icon {
    font-size: 2.4rem;
    transition: transform 0.3s ease-in-out;
+}
+.navigation .title {
+   font-size: 1.8rem;
 }
 .navigation ul li a .title,
 .navigation ul li .nav-bot .title {

@@ -3,8 +3,8 @@ window.onload = function () {
 
    const listItems = document.querySelectorAll(".navigation ul li");
    const sectionIds = [
-      "#tab--one", "#tab--tow", "#tab--three", "#tab--four",
-      "#tab--five", "#tab--six", "#tab--seven"
+      "#tab--one", "#tab--foryou", "#tab--seven", "#tab--mind", "#tab--tow",
+      "#tab--three", "#tab--price", "#tab--four", "#tab--five", "#tab--six"
    ];
    const sections = sectionIds.map(id => document.querySelector(id));
 
