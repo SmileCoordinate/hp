@@ -1144,3 +1144,45 @@ footer {
         border-bottom: 1px solid var(--hover);
     }
 }
+/*== Hero CTA / Voice teaser / Sticky CTA (2026-11-26) ==*/
+.main-visual { z-index: 1; }
+.hero-service { margin-top: 1.2rem; font-weight: 600; }
+.hero-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 0.8rem; margin-top: 1.6rem; position: relative; z-index: 2; }
+.hero-cta a { display: inline-block; padding: 0.9rem 1.4rem; border-radius: 999px; text-decoration: none; font-size: 1.5rem; line-height: 1.4; }
+.hero-cta-main { background: var(--text); color: var(--bg); }
+.hero-cta-line { background: var(--sub); color: var(--text); border: 2px solid #06c755; }
+.hero-note { margin-top: 1.2rem; font-size: 1.3rem; }
+.hero-note a { color: var(--text); text-decoration: underline; }
+.voice-teaser { max-width: 72rem; margin: 0 auto; padding: 2rem 1rem; }
+.voice-teaser ul { list-style: none; display: grid; gap: 1rem; margin-top: 1.2rem; }
+.voice-teaser li { background: var(--sub); border-radius: 1rem; padding: 1.2rem 1.4rem; }
+.voice-teaser p { margin-top: 1rem; }
+.voice-teaser a { color: var(--text); text-decoration: underline; }
+.sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; padding: 0.8rem 1rem calc(0.8rem + env(safe-area-inset-bottom)); background: rgba(253, 246, 234, 0.95); }
+.sticky-cta a { display: block; text-align: center; background: var(--text); color: var(--bg); border-radius: 999px; padding: 1rem; text-decoration: none; font-size: 1.6rem; }
+@media screen and (max-width: 1299px) {
+    .main-visual { height: auto; min-height: 65svh; padding-bottom: 3rem; }
+    .hero-cta { align-items: stretch; }
+    .hero-cta a { font-size: 1.4rem; text-align: center; }
+}
+@media screen and (min-width: 1300px) {
+    .main-visual .img--start { width: 18vmin; bottom: 3%; }
+}
+
+/* ===== 料金・メニュー（2026-12-09 根本シート回答の反映） ===== */
+.pricing { padding: 4rem 1.5rem; max-width: 880px; margin: 0 auto; }
+.pricing-lead { text-align: center; font-weight: 700; margin-bottom: 2rem; }
+.pricing-card { background: var(--sub); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.25rem; }
+.pricing-card h3 { margin-bottom: 0.5rem; }
+.pricing-price { font-size: 1.25rem; font-weight: 700; }
+.pricing-table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+.pricing-table th, .pricing-table td { padding: 0.6rem 0.5rem; border-bottom: 1px solid rgba(0,0,0,0.12); text-align: left; }
+.pricing-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+.pricing-notes { margin: 1.5rem 0; padding-left: 1.25rem; line-height: 1.9; font-size: 0.95rem; }
+.pricing-cta { text-align: center; }
+.pricing-cta .hero-cta-main { display: inline-block; }
+
+/* ===== TOP集約型の追加セクション（2026-12-09） ===== */
+.for-you, .about-mind { padding: 4rem 1.5rem; max-width: 880px; margin: 0 auto; }
+.for-you-list, .mind-list { margin: 1.5rem 0; padding-left: 1.25rem; line-height: 2; }
+.flow-detail { max-width: 880px; margin: 2rem auto 0; padding: 0 1.5rem; line-height: 1.9; }
