@@ -2645,3 +2645,9 @@ a, button {
     background-color: #FFFFFF;
     outline: none;
 }
+
+.minor-note {
+    font-size: 13px;
+    color: #6b665c;
+    margin: 0 0 14px;
+}
