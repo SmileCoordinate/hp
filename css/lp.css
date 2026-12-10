@@ -2423,3 +2423,59 @@ body::after {
 .bento-card:nth-child(3) .bento-more { border-color: rgba(198, 155, 128, 0.4); }
 .bento-green .bento-more { border-color: rgba(140, 175, 132, 0.4); }
 .bento-line .bento-more { border-color: rgba(146, 180, 150, 0.4); }
+
+/* ===== 実機確認の修正（ボタン余白・引用カード・最下部） ===== */
+.bento-card {
+    padding-bottom: 18px;
+}
+.bento-card > p:last-of-type {
+    margin-bottom: 18px;
+}
+.voice li {
+    background-color: #FFFDF9;
+}
+@media (max-width: 1299px) {
+    footer {
+        position: static;
+        padding: 6px 0 12px;
+    }
+    body {
+        padding-bottom: 124px;
+    }
+}
+.sticky-nav {
+    position: static;
+    height: auto;
+    width: auto;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-radius: 0;
+    transition: none;
+    overflow-y: hidden;
+    overflow-x: visible;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+.sticky-nav::-webkit-scrollbar {
+    display: none;
+}
+.sticky-cta .sticky-nav a {
+    flex: 1;
+    text-align: center;
+    display: inline-block;
+    background: #FCFAF6;
+    color: #3d3a34;
+    font-size: 1.4rem;
+    font-weight: 700;
+    padding: 10px 4px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: var(--shadow-up-s);
+}
