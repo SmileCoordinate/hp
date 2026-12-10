@@ -2585,3 +2585,12 @@ a, button {
         gap: 16px;
     }
 }
+
+/* ハニーポット（自動送信対策。人間には見えない） */
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
