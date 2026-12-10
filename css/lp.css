@@ -2158,3 +2158,58 @@ body {
     margin-right: auto;
     border-radius: 36px;
 }
+
+/* ===== 重なりの修正（セクション・料金まわり） ===== */
+/* セクションのカード地を濃くして、背景の丸や写真が文字に透けないように */
+.for-you, .about-mind, .about-us, .pricing, .contact, .faq {
+    background: rgba(252, 250, 246, 0.97);
+}
+.voice, .service {
+    background: #FAF6EE;
+}
+/* 背景の球体は画面の隅へ寄せ、薄くする */
+body::before {
+    top: -110px;
+    left: -110px;
+    opacity: 0.5;
+}
+body::after {
+    bottom: -120px;
+    right: -110px;
+    opacity: 0.5;
+}
+/* 固定の背景写真は薄くして、文字の後ろで主張しないように */
+.mobile-bg {
+    opacity: 0.3;
+}
+/* ロゴに薄いガラスの地を敷き、下の文字が透けて重ならないように */
+.nav-img {
+    background: rgba(255, 252, 247, 0.85);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-radius: 16px;
+    padding: 6px 8px;
+    box-shadow: 0 6px 16px rgba(110, 122, 145, 0.14);
+}
+/* FVのガラスパネルと縦書き文字を内側へ */
+.gc1 {
+    right: 22px;
+}
+.fv-vertical {
+    right: 8px;
+    top: 20%;
+}
+
+/* ===== ベント感想カードの波線を外す ===== */
+.card-wave {
+    display: none;
+}
+
+/* ===== 色はベタ塗りに（グラデーションと内側の陰影を外す） ===== */
+.bento-card, .pricing-card, .voice li, .accordion-item, .for-you-list li, .mind-list li {
+    background-image: none;
+    box-shadow: 0 8px 20px rgba(110, 122, 145, 0.08);
+}
+.fv-back {
+    background: #F3D9B8;
+}
