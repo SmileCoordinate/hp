@@ -85,22 +85,18 @@ textarea {
 @keyframes morphRotate {
     0% {
         border-radius: 65% 55% 50% 60% / 60% 55% 50% 65%;
-        transform: rotate(0deg) scale(1);
     }
 
     25% {
         border-radius: 55% 60% 50% 65% / 55% 60% 50% 65%;
-        transform: rotate(90deg) scale(0.95);
     }
 
     50% {
         border-radius: 60% 50% 65% 55% / 55% 65% 50% 60%;
-        transform: rotate(180deg) scale(1.04);
     }
 
     75% {
         border-radius: 55% 65% 55% 60% / 65% 55% 60% 65%;
-        transform: rotate(270deg) scale(0.95);
     }
 
     100% {
@@ -108,7 +104,6 @@ textarea {
         transform: rotate(360deg) scale(1);
     }
 }
-
 
 body .bg {
     background: radial-gradient(49.19% 88.28% at 72.99% 113.54%, rgba(255, 255, 255, 0.2) 0%, rgba(93, 227, 236, 0.1679) 59.78%, rgba(93, 227, 236, 0) 100%), linear-gradient(54.57deg, #c3e060 8.59%, rgba(185, 91, 230, 0) 80.49%), radial-gradient(118.75% 118.75% at 96.65% 74.22%, #cf8c90 0%, rgba(48, 158, 230, 0) 73.91%), radial-gradient(114.51% 155.86% at 9.82% 10.94%, rgba(255, 85, 85, 0.7) 0%, rgba(255, 85, 85, 0.147) 61.98%, #bdc01c 100%, #F2F5FA);
@@ -171,32 +166,19 @@ li {
 }
 
 body::before {
-    content: "";
-    width: 100%;
-    height: 100%;
-    top: 0;
     left: 0;
-    position: fixed;
     border-top: 1vw solid var(--sub);
     border-right: 1vw solid var(--sub);
-    z-index: 10;
-    pointer-events: none;
     /* クリックを無効化 */
     box-shadow: inset -1px 2px 5px rgba(46, 46, 46, 0.5);
 }
 
 body::after {
-    content: "";
-    position: fixed;
     top: 1vw;
     right: 1%;
-    width: 100%;
-    height: 100%;
     border: 1px solid var(--hover);
     border-left: none;
     border-bottom: none;
-    pointer-events: none;
-    z-index: 11;
 }
 
 :root {
@@ -346,7 +328,6 @@ img {
     transform: scale(-1, 1);
 }
 
-
 .img--four {
     width: 11%;
     left: -10.5%;
@@ -459,7 +440,6 @@ section,
     width: 100%;
 }
 
-
 .overlay--tow {
     position: relative;
     width: fit-content;
@@ -485,15 +465,12 @@ section,
     line-height: 1.4;
 }
 
-
 /*.service {
-    height: 140svh;
     height: auto;
 }
 .about-us,
 .contact,
 .faq {
-    height: 120svh;
     height: auto;
 }*/
 
@@ -847,7 +824,6 @@ footer {
         bottom: -20vmin;
     }
 
-
     .img--four {
         width: 16%;
         left: 85.5%;
@@ -1091,7 +1067,6 @@ footer {
     }
 }
 
-
 /*== Hero CTA / Voice teaser / Sticky CTA (2026-11-26) ==*/
 .main-visual { z-index: 1; }
 .hero-service { margin-top: 1.2rem; font-weight: 600; }
@@ -1102,7 +1077,7 @@ footer {
 .hero-note { margin-top: 1.2rem; font-size: clamp(1.4rem, 1.36rem + 0.2vw, 1.6rem); }
 .hero-note a { color: var(--text); text-decoration: underline; }
 .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; padding: 0.8rem 1rem calc(0.8rem + env(safe-area-inset-bottom)); background: rgba(253, 246, 234, 0.95); }
-.sticky-cta a { display: block; text-align: center; background: var(--text); color: var(--bg); border-radius: 999px; padding: 1rem; text-decoration: none; font-size: 1.6rem; }
+.sticky-cta a { display: block; text-align: center; border-radius: 999px; padding: 1rem; text-decoration: none; font-size: 1.6rem; }
 @media screen and (max-width: 1299px) {
     .main-visual { height: auto; min-height: 65svh; padding-bottom: 3rem; }
     .hero-cta { align-items: stretch; }
@@ -1165,7 +1140,6 @@ main p a:not(.btn) {
         padding-left: 2%;
         padding-right: 2%;
     }
-
 
     .faq .accordion-wrap {
         width: 78%;
@@ -1290,10 +1264,6 @@ body::after {
     grid-column: span 2;
 }
 
-.bento-orange {
-    background: rgba(253, 238, 218, 0.85);
-}
-
 .bento-green {
     background: rgba(233, 246, 236, 0.85);
 }
@@ -1313,10 +1283,7 @@ body::after {
 }
 
 .bento-more {
-    display: inline-block;
-    margin-top: 1rem;
     font-size: 1.4rem;
-    text-decoration: underline;
 }
 
 .fade_bottom.visible .bento-card {
@@ -1383,7 +1350,6 @@ body::after {
 @keyframes sc-slide-l {
     from {
         opacity: 0;
-        transform: translateX(-38px);
     }
 
     to {
@@ -1706,7 +1672,6 @@ main > section.fade_bottom.visible:nth-of-type(even) {
 .voice li,
 .share li {
     border-radius: 28px;
-    box-shadow: 10px 12px 26px rgba(163, 120, 60, 0.12), -8px -8px 18px rgba(255, 255, 255, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 @media screen and (max-width: 600px) {
@@ -1727,17 +1692,8 @@ main > section.fade_bottom.visible:nth-of-type(even) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 46px;
-    height: 46px;
     margin-bottom: 12px;
     background: linear-gradient(150deg, #fffdf8, #ffe9cf);
-    border-radius: 15px;
-    box-shadow: 5px 7px 14px rgba(163, 120, 60, 0.18), -3px -3px 8px rgba(255, 255, 255, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-}
-
-.card-chip svg {
-    width: 25px;
-    height: 25px;
 }
 
 .card-chip.chip-green {
@@ -1759,7 +1715,6 @@ main > section.fade_bottom.visible:nth-of-type(even) {
     padding: 8px 20px;
     background: #fffdf8;
     border-radius: 999px;
-    box-shadow: 4px 6px 12px rgba(163, 120, 60, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     font-weight: 700;
     text-decoration: none;
 }
