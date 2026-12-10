@@ -1840,3 +1840,67 @@ body::after {
     display: none;
 }
 
+/* ===== デザイン統一（パーツ組み立て：見出し・カード・FAQ） ===== */
+/* 見出し：装飾英字のコントラストを少し上げ、全セクションで位置を統一 */
+.bgfont_h2::before {
+    color: rgba(206, 120, 140, 0.5);
+    letter-spacing: 0.14em;
+}
+/* 見出しと本文の間隔を全セクションで統一 */
+.tab h2, .for-you h2, .about-mind h2, .pricing h2, .voice h2, .about-us h2, .service h2, .contact h2, .faq h2 {
+    margin-bottom: 28px;
+}
+/* ご感想カード：他のカードと同じ角丸・影・余白に統一 */
+.voice li {
+    border-radius: 40px;
+    box-shadow: 0 26px 38px rgba(150, 105, 45, 0.24), inset 0 2px 3px rgba(255, 255, 255, 0.9), inset 0 -14px 24px rgba(190, 130, 60, 0.13);
+    padding: 30px 26px;
+}
+/* FAQ：質問バーをカードと同じ系統（白・大きな角丸・柔らかい影）に統一 */
+.accordion-item {
+    background: rgba(255, 253, 249, 0.96);
+    border-radius: 24px;
+    box-shadow: 0 14px 26px rgba(150, 105, 45, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    margin-bottom: 14px;
+    overflow: hidden;
+}
+
+/* ===== 立体感と装飾の強化（方向C） ===== */
+/* カード全般：影を深く、下端の厚みと上面の光を強く */
+.bento-card, .pricing-card, .voice li {
+    border-radius: 44px;
+    box-shadow: 0 34px 48px rgba(150, 105, 45, 0.30), 0 6px 14px rgba(150, 105, 45, 0.14), inset 0 2px 3px rgba(255, 255, 255, 0.95), inset 0 -20px 30px rgba(190, 130, 60, 0.16);
+}
+/* セクションのパネル（感想・提供しているもの）にも厚みを持たせる */
+.service, .voice {
+    border-radius: 48px;
+    box-shadow: inset 0 2px 6px rgba(46, 46, 46, 0.28), 0 30px 44px rgba(150, 105, 45, 0.20);
+}
+/* アイコンチップ：浮き上がりを強く */
+.card-chip {
+    box-shadow: 0 14px 24px rgba(150, 105, 45, 0.35), inset 0 2px 2px rgba(255, 255, 255, 0.8), inset 0 -6px 10px rgba(150, 90, 30, 0.18);
+}
+/* ボタン：ガラスに厚みと下端の影を追加 */
+.btn, .hero-cta a, .card-link, .bento-more {
+    box-shadow: 0 16px 30px rgba(120, 90, 40, 0.24), 0 3px 0 rgba(190, 140, 80, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+/* メインCTA：ピーチのグラデーションで主役に */
+.hero-cta-main, .sticky-cta a {
+    background: linear-gradient(160deg, rgba(255, 205, 165, 0.85), rgba(253, 161, 68, 0.75));
+    box-shadow: 0 18px 34px rgba(200, 120, 40, 0.35), 0 4px 0 rgba(180, 110, 40, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+/* 背景のふっくらした丸：内側の陰影を強めて膨らみを強調 */
+body::before {
+    box-shadow: inset -30px -30px 60px rgba(214, 120, 40, 0.35), inset 18px 18px 40px rgba(255, 255, 255, 0.55), 0 24px 44px rgba(150, 105, 45, 0.18);
+}
+body::after {
+    box-shadow: inset -26px -26px 52px rgba(60, 140, 90, 0.30), inset 16px 16px 36px rgba(255, 255, 255, 0.5), 0 24px 44px rgba(90, 130, 80, 0.16);
+}
+/* 料金のピル（30分 5,000円）：浮き上がらせる */
+.pricing-card .price-row, .pricing-card li, .single-price {
+    box-shadow: 0 10px 20px rgba(150, 105, 45, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+/* FV写真：額縁の影を深く */
+.photo-part, .fv-photo-wrap {
+    filter: drop-shadow(0 30px 34px rgba(150, 105, 45, 0.30));
+}
