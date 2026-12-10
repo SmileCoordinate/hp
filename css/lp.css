@@ -1617,3 +1617,295 @@ main > section.fade_bottom.visible:nth-of-type(even) {
         animation: none;
     }
 }
+
+/* ===== プレビューD：wofa風FV＋厚みのあるクレイカード ===== */
+.fv-wrap {
+    position: relative;
+    margin: 0 16px 3.4rem;
+}
+
+.fv-back {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    right: -8px;
+    bottom: -20px;
+    background: linear-gradient(155deg, #f7dcc4, #eed3ac);
+    border-radius: 30px;
+}
+
+.fv-photo {
+    position: relative;
+    margin-right: 30px;
+}
+
+.main-visual .fv-photo img {
+    position: static;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3.1;
+    object-fit: cover;
+    border-radius: 28px;
+    box-shadow: 0 20px 38px rgba(140, 105, 50, 0.22);
+}
+
+.fv-script {
+    position: absolute;
+    top: -0.52em;
+    left: -4px;
+    z-index: 2;
+    font-family: "Pinyon Script", cursive;
+    font-size: 5.4rem;
+    color: #96682f;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+    transform: rotate(-4deg);
+    pointer-events: none;
+}
+
+.fv-vertical {
+    position: absolute;
+    right: -2px;
+    top: 16%;
+    writing-mode: vertical-rl;
+    font-family: "Shippori Mincho", serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.42em;
+    color: #8a6a45;
+}
+
+.fv-vertical::after {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 44px;
+    margin: 10px auto 0;
+    background: #b08d57;
+}
+
+.main-visual .mv-h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.main-visual.mobile > p:not(.mv-h1) {
+    font-family: "Shippori Mincho", "Zen Maru Gothic", serif;
+}
+
+.photo-part {
+    margin: 18px 12px 4px;
+}
+
+.photo-part img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 30px;
+    box-shadow: 0 16px 32px rgba(140, 105, 50, 0.16);
+}
+
+/* 厚みのあるクレイカード */
+.bento-card,
+.pricing-card {
+    border-radius: 34px;
+    padding: 28px 24px;
+    background: radial-gradient(circle at 88% 10%, rgba(255, 196, 130, 0.38), rgba(255, 196, 130, 0) 46%), linear-gradient(150deg, #fffef9, #fdeedd);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 12px 16px 32px rgba(163, 120, 60, 0.16), -10px -10px 22px rgba(255, 255, 255, 0.85), inset 0 2px 3px rgba(255, 255, 255, 0.95), inset 0 -8px 14px rgba(240, 200, 140, 0.16);
+}
+
+.bento-orange {
+    background: radial-gradient(circle at 12% 88%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 44%), linear-gradient(150deg, #fff3df, #fbd9ae);
+}
+
+.bento-green,
+.bento-line {
+    background: radial-gradient(circle at 88% 10%, rgba(190, 230, 190, 0.5), rgba(190, 230, 190, 0) 46%), linear-gradient(150deg, #f6fcf3, #ddefdc);
+}
+
+.bento-card h3,
+.pricing-card h3 {
+    padding-bottom: 8px;
+    background: linear-gradient(rgba(244, 164, 97, 0.55), rgba(244, 164, 97, 0.55)) left bottom / 44px 5px no-repeat;
+}
+
+.pricing-price {
+    display: inline-block;
+    padding: 6px 18px;
+    background: #fffdf8;
+    border-radius: 999px;
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.9), 0 4px 10px rgba(163, 120, 60, 0.12);
+}
+
+.voice li,
+.share li {
+    border-radius: 28px;
+    box-shadow: 10px 12px 26px rgba(163, 120, 60, 0.12), -8px -8px 18px rgba(255, 255, 255, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+@media screen and (max-width: 600px) {
+    .main-visual {
+        padding-top: 8vh;
+    }
+}
+
+/* ===== プレビューE：Soft 3D UI風カード ===== */
+.bento-card,
+.pricing-card {
+    position: relative;
+    border-radius: 36px;
+    box-shadow: 16px 22px 38px rgba(150, 105, 45, 0.20), -12px -12px 26px rgba(255, 255, 255, 0.9), inset 0 2px 2px rgba(255, 255, 255, 0.95), inset 0 -10px 16px rgba(238, 196, 138, 0.22);
+}
+
+.card-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 12px;
+    background: linear-gradient(150deg, #fffdf8, #ffe9cf);
+    border-radius: 15px;
+    box-shadow: 5px 7px 14px rgba(163, 120, 60, 0.18), -3px -3px 8px rgba(255, 255, 255, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.card-chip svg {
+    width: 25px;
+    height: 25px;
+}
+
+.card-chip.chip-green {
+    background: linear-gradient(150deg, #fdfffc, #dff0dc);
+}
+
+.card-wave {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    width: 150px;
+    height: 30px;
+    pointer-events: none;
+}
+
+.bento-more {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 8px 20px;
+    background: #fffdf8;
+    border-radius: 999px;
+    box-shadow: 4px 6px 12px rgba(163, 120, 60, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* ===== 立体感の強化 ===== */
+.bento-card,
+.pricing-card {
+    isolation: isolate;
+    border-radius: 40px;
+    padding: 32px 26px;
+    box-shadow: 0 26px 38px rgba(150, 105, 45, 0.24), 18px 24px 34px rgba(150, 105, 45, 0.14), -12px -12px 26px rgba(255, 255, 255, 0.9), inset 0 2px 3px rgba(255, 255, 255, 0.98), inset 0 -14px 20px rgba(238, 196, 138, 0.28), inset 0 -3px 0 rgba(214, 164, 102, 0.35);
+}
+
+.bento-card::after,
+.pricing-card::after {
+    content: "";
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: -9px;
+    height: 22px;
+    background: rgba(196, 148, 84, 0.35);
+    border-radius: 50%;
+    filter: blur(9px);
+    z-index: -1;
+}
+
+.card-chip {
+    width: 54px;
+    height: 54px;
+    border-radius: 17px;
+    box-shadow: 7px 10px 18px rgba(163, 120, 60, 0.24), -4px -4px 10px rgba(255, 255, 255, 0.9), inset 0 2px 2px rgba(255, 255, 255, 0.98), inset 0 -4px 7px rgba(238, 196, 138, 0.35);
+}
+
+.card-chip svg {
+    width: 29px;
+    height: 29px;
+}
+
+.bento-more {
+    box-shadow: 6px 9px 16px rgba(163, 120, 60, 0.22), inset 0 2px 2px rgba(255, 255, 255, 0.98), inset 0 -3px 5px rgba(238, 196, 138, 0.30);
+}
+
+.voice li,
+.share li {
+    box-shadow: 0 20px 32px rgba(163, 120, 60, 0.18), -10px -10px 22px rgba(255, 255, 255, 0.8), inset 0 2px 2px rgba(255, 255, 255, 0.95), inset 0 -10px 16px rgba(238, 196, 138, 0.20);
+}
+
+/* ===== 背景：色系＋ふっくら盛り上がり ===== */
+body {
+    position: relative;
+    z-index: 0;
+    background-color: #f6e3cd;
+    background-image: radial-gradient(620px 420px at 88% 0%, rgba(255, 183, 140, 0.55), rgba(255, 183, 140, 0) 62%), radial-gradient(720px 520px at 0% 30%, rgba(251, 205, 205, 0.50), rgba(251, 205, 205, 0) 62%), radial-gradient(820px 620px at 92% 60%, rgba(196, 228, 196, 0.45), rgba(196, 228, 196, 0) 62%), radial-gradient(720px 520px at 4% 90%, rgba(255, 214, 165, 0.50), rgba(255, 214, 165, 0) 62%);
+    background-attachment: fixed;
+}
+
+body::before {
+    content: "";
+    display: block;
+    position: fixed;
+    top: 10%;
+    right: -100px;
+    width: 330px;
+    height: 330px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #fff3e2, #f8cf9f 55%, #efbd82);
+    box-shadow: inset -18px -24px 36px rgba(190, 130, 60, 0.28), inset 14px 16px 26px rgba(255, 255, 255, 0.85), 0 34px 54px rgba(170, 120, 55, 0.18);
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    display: block;
+    position: fixed;
+    left: -120px;
+    bottom: 6%;
+    width: 310px;
+    height: 310px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #f4fbf0, #cfe8c8 55%, #aed3a4);
+    box-shadow: inset -16px -22px 34px rgba(90, 140, 85, 0.25), inset 14px 16px 26px rgba(255, 255, 255, 0.85), 0 34px 54px rgba(110, 150, 100, 0.16);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ===== カード背景を白系に ===== */
+.bento-card,
+.bento-orange,
+.bento-green,
+.bento-line,
+.pricing-card {
+    background: radial-gradient(circle at 88% 10%, rgba(255, 214, 170, 0.20), rgba(255, 214, 170, 0) 46%), linear-gradient(150deg, #ffffff, #fdf8ef);
+}
+
+.voice li,
+.share li {
+    background: linear-gradient(150deg, #ffffff, #fdfaf3);
+}
+
+/* ===== レイアウト崩れの修正 ===== */
+.fv-script {
+    font-size: 4.1rem;
+    left: 2px;
+    max-width: 94%;
+}
+
+.photo-part {
+    margin-bottom: 30px;
+}
