@@ -2091,3 +2091,70 @@ body {
     background: linear-gradient(90deg, transparent, #C9A24B 30%, #C9A24B 70%, transparent);
     border-radius: 2px;
 }
+
+/* ===== セクション区切りと感想内の調整 ===== */
+/* カード型セクション：上下の余白を締めて、区切りをはっきりさせる */
+.for-you, .about-mind, .about-us, .pricing, .contact, .faq, .voice, .service {
+    padding-top: 64px;
+    padding-bottom: 72px;
+    margin-top: 28px;
+    margin-bottom: 28px;
+}
+/* 感想カード：下線を外し、余白を広げ、引用符と名前の線で整える */
+.voice li {
+    padding: 30px 26px 34px;
+    border-bottom: none;
+}
+.voice li b {
+    display: inline-block;
+    font-size: 1.08em;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    border-bottom: 2px solid rgba(201, 162, 75, 0.65);
+}
+.voice li::before {
+    content: "\201C";
+    position: absolute;
+    top: 6px;
+    right: 18px;
+    font-size: 46px;
+    line-height: 1;
+    color: rgba(201, 162, 75, 0.32);
+    font-family: Georgia, serif;
+}
+/* 猫のイラスト：本文に重ならないよう、リスト下の余白へ移動 */
+.voice ul {
+    padding-bottom: 100px;
+}
+.voice ul::before {
+    bottom: 6px;
+    right: 4%;
+    width: 88px;
+    height: 88px;
+}
+
+/* ===== 凹凸を自然に（影を小さく一方向に、フラット寄り） ===== */
+.bento-card, .pricing-card, .voice li, .accordion-item,
+.for-you, .about-mind, .about-us, .pricing, .contact, .faq, .service, .voice,
+.for-you-list li, .mind-list li {
+    box-shadow: 0 10px 24px rgba(110, 122, 145, 0.10);
+}
+.for-you, .about-mind, .about-us, .pricing, .contact, .faq {
+    border: 1px solid rgba(255, 255, 255, 0.75);
+}
+.card-icon, .glass-chip {
+    box-shadow: 0 8px 18px rgba(110, 122, 145, 0.12);
+}
+.pricing-price {
+    box-shadow: none;
+    border: 1px solid rgba(201, 162, 75, 0.35);
+}
+
+/* ===== セクション同士の間を自然に（幅・角丸・間隔を全セクションで統一） ===== */
+.for-you, .about-mind, .about-us, .pricing, .contact, .faq, .voice, .service {
+    width: calc(100% - 32px);
+    max-width: 880px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 36px;
+}
