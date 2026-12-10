@@ -5,18 +5,26 @@
 <title>瑞樹の考えを共有する</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f7f1e5;color:#3d3a34;font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","Hiragino Sans",sans-serif;line-height:1.75}
+body{margin:0;color:#3a3630;font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","Hiragino Sans",sans-serif;line-height:1.75;
+background:
+ radial-gradient(420px 320px at 88% -40px, rgba(255,183,140,.55), rgba(255,183,140,0) 70%),
+ radial-gradient(460px 360px at -80px 22%, rgba(168,216,200,.50), rgba(168,216,200,0) 70%),
+ radial-gradient(520px 420px at 105% 62%, rgba(174,199,232,.48), rgba(174,199,232,0) 70%),
+ radial-gradient(420px 340px at 8% 96%, rgba(244,205,224,.42), rgba(244,205,224,0) 70%),
+ linear-gradient(165deg,#eef3f1 0%,#f7f1e5 52%,#f3e9dc 100%);
+background-attachment:fixed;min-height:100dvh}
 main{max-width:640px;margin:0 auto;padding:24px 16px 56px}
 h1{font-size:27px;margin:0 0 8px;line-height:1.35}
-.card{background:#fffdf9;border:1px solid #eadfc9;border-radius:22px;padding:22px 18px;margin:16px 0;box-shadow:0 10px 24px rgba(90,70,40,.08)}
+.card{background:rgba(255,253,249,.58);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.75);border-radius:26px;padding:22px 18px;margin:16px 0;box-shadow:0 14px 34px rgba(96,78,52,.14),inset 0 1px 0 rgba(255,255,255,.9)}
 label{font-weight:700;color:#c25e10;display:block;margin:14px 0 6px}
-input,textarea{width:100%;font:inherit;font-size:17px;line-height:1.7;border:1px solid #d8c7a8;border-radius:16px;padding:14px;background:#fff}
-button{font:inherit;cursor:pointer;border-radius:999px;border:2px solid #3d3a34;background:#3d3a34;color:#fff;width:100%;font-weight:700;margin-top:16px;padding:12px 18px;font-size:17px;min-height:60px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+input,textarea{width:100%;font:inherit;font-size:17px;line-height:1.7;border:1px solid rgba(216,199,168,.85);border-radius:16px;padding:14px;background:rgba(255,255,255,.72)}
+input:focus,textarea:focus{outline:2px solid rgba(232,132,44,.65);outline-offset:1px;background:rgba(255,255,255,.9)}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1.5px solid rgba(255,255,255,.5);background:linear-gradient(135deg,#4a443c,#2f2c27);color:#fff;box-shadow:0 10px 24px rgba(47,44,39,.28);width:100%;font-weight:700;margin-top:16px;padding:12px 18px;font-size:17px;min-height:60px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button:active{transform:scale(.98)} button:disabled{opacity:.55}
 .msg{display:none;border-radius:16px;padding:14px 16px;margin-top:14px;background:#eef6e8;border:1px solid #cfe3c2}
 .msg.error{background:#fdeeee;border-color:#f2c9c9}
 .small{font-size:14px;color:#7a7264}
-.num{display:inline-block;background:#f3dfc2;color:#8a4b12;border-radius:999px;padding:2px 14px;font-weight:700;font-size:14px}
+.num{display:inline-block;background:rgba(255,224,196,.72);border:1px solid rgba(255,255,255,.8);color:#8a4b12;border-radius:999px;padding:3px 14px;font-weight:700;font-size:14px}
 h2{font-size:20px;margin:10px 0 8px}
 </style></head><body><main>
 <h1>瑞樹の考えを共有する</h1>
