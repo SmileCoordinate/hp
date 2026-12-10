@@ -11,15 +11,139 @@
 <meta property="og:image" content="https://smilecoordinate.github.io/hp/img/sc_ogp.jpg">
 <meta property="og:locale" content="ja_JP">
 <meta name="description" content="Smile Coordinateの運営者、小山春子と小山瑞樹のプロフィールです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  body { background:#FDF6EA; color:#2e2e2e; font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif; line-height:1.9; margin:0; padding:2rem 1rem 4rem; }
-  main { max-width:760px; margin:0 auto; background:#fffdf9; border-radius:16px; padding:2rem 1.6rem; }
-  .page-title { font-size:1.5rem; text-align:center; }
-  h3 { font-size:1.05rem; margin-top:1.8em; }
-  ul { list-style:none; padding:0; }
-  li { margin:.3em 0; }
-  .back { display:block; text-align:center; margin-top:2.5rem; color:#2e2e2e; }
-  img { max-width:100%; height:auto; }
+  * { box-sizing: border-box; }
+  body {
+    background: linear-gradient(160deg, #E9EFF4 0%, #F4EFE6 55%, #FAF0E3 100%);
+    color: #3d3a34;
+    font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+    line-height: 1.9;
+    margin: 0;
+    padding: 24px 16px 56px;
+  }
+  main { max-width: 760px; margin: 0 auto; }
+  .card {
+    background: #FFFDF9;
+    border-radius: 28px;
+    box-shadow: 0 10px 24px rgba(110, 122, 145, 0.10);
+    padding: 28px 24px;
+    margin-bottom: 24px;
+  }
+  @media (min-width: 769px) {
+    .card { border-radius: 32px; padding: 36px 40px; }
+  }
+  .page-title {
+    font-size: 24px;
+    text-align: center;
+    margin: 0 0 6px;
+    letter-spacing: 0.08em;
+  }
+  .title-rule {
+    width: 56px; height: 3px;
+    margin: 0 auto 22px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(201,162,75,0), #C9A24B, rgba(201,162,75,0));
+  }
+  .name-block { text-align: center; margin-bottom: 20px; }
+  .name-role { font-size: 14px; color: #8a7a5c; letter-spacing: 0.14em; margin: 0; }
+  .name-main { font-size: 22px; font-weight: 700; margin: 2px 0 0; }
+  .name-main span { font-size: 14px; font-weight: 400; color: #8a7a5c; }
+  .intro p { margin: 0 0 1.2em; font-size: 15.5px; }
+  .intro p:last-child { margin-bottom: 0; }
+  .line-break { display: block; margin-top: 0.6em; }
+  h3.sec {
+    font-size: 19px;
+    margin: 0 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h3.sec::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(201,162,75,.55), rgba(201,162,75,0));
+  }
+  .sec-note { font-size: 13px; color: #8a7a5c; margin: 0 0 14px; }
+  .can-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  @media (min-width: 769px) { .can-list { grid-template-columns: 1fr 1fr; } }
+  .can-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .can-list li::before {
+    content: "✓";
+    flex: none;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: #FBD9A8;
+    color: #8a5a13;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .can-list li:nth-child(5n+1) { background: #FDEBD8; }
+  .can-list li:nth-child(5n+2) { background: #FBF4E2; }
+  .can-list li:nth-child(5n+3) { background: #FBEFE9; }
+  .can-list li:nth-child(5n+4) { background: #E8F3E5; }
+  .can-list li:nth-child(5n+5) { background: #EDF6EE; }
+  .values { display: grid; gap: 14px; margin-top: 10px; }
+  .value-row {
+    background: #FAF6EE;
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+  .value-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #8a5a13;
+    background: #FBD9A8;
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-bottom: 6px;
+  }
+  .value-row p { margin: 0; font-size: 15px; }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .skills span {
+    background: #FCFAF6;
+    border: 1px solid rgba(201, 162, 75, 0.35);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .staff { text-align: center; }
+  .staff .name-role { margin-bottom: 2px; }
+  .staff p { margin: 0; font-size: 14.5px; }
+  .back {
+    display: block;
+    width: fit-content;
+    margin: 8px auto 0;
+    text-align: center;
+    background: #FCFAF6;
+    color: #3d3a34;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 24px;
+    padding: 12px 32px;
+    box-shadow: 10px 10px 20px rgba(217,207,188,.9), -8px -8px 16px rgba(255,255,255,.9);
+  }
+  .back:active { transform: scale(0.97); }
+  img { max-width: 100%; height: auto; }
 </style>
   <link rel="icon" type="image/png" href="img/icon750.png" sizes="32x32">
   <link rel="icon" type="image/png" href="img/icon750.png" sizes="192x192">
@@ -29,88 +153,106 @@
 <body>
 <main>
 
-        
-        <h2 class="page-title">
-          自己紹介
-        </h2>
-        <p>
-          すまいるこーち
-          <br>
-          小山 春子
-          <span>（おやま はるこ）</span>
-        </p>
-        <p>
-          私は、<b>「人はいつからでも変われる」</b>ことを信じています。
-          これまで数多くの方とセッションを行い、徐々に変化していく姿を目の当たりにしてきました。
-          <br>
-          人が変わっていく姿を見るたびに、私の心も喜びと幸せで満たされます。
-          <span class="line-break"></span>
-          セッションを重ねることで、脳の力がゆるみ、考え方や物の捉え方が少しずつ柔軟になっていきます。
-          私は、そんな
-          <b>「変化のきっかけ」</b>をつくるお手伝いをしています。
-          <br>
-          新しい視点や考え方、そして心の奥に眠る想いや力を引き出すサポートをしています。
-        </p>
-        <p>
-          それから、4人の息子の母としての子育て経験や、これまでの人生で感じてきたこと・考えてきたことを通して、
-          誰かの力になりたいと思い活動をしています。
-          <span class="line-break"></span>
-          特に、<b>子育ての悩みや不安を軽くする「きっかけ」を届けたい</b>と思っています。
-          <span class="line-break"></span>
-          私たちが大切にしているのは、人の目を気にせず <b>“自分らしく”</b>生きること。
-          <br>
-          そして、こどもたちのエネルギーを自由に発揮できるような、そんな未来をつくっていきたいと願っています。
-          <br>
-          また、ひとりひとりが<b>「こころが輝くような生き方」</b>を見つけられるようなお手伝いができればと思います。
-          <br>
-          どうぞよろしくお願いします♪
-        </p>
-        <h3>できること</h3>
-        <p>（NLP・色彩心理・EFカード・TA・ヒプノ・薬膳・腸活・舌診断…）</p>
-        <div class="profile">
-          <ul>
-            <li>子育てや発達に関するご相談</li>
-            <li>こどもの教育・進路についてのアドバイス</li>
-            <li>あなたの「思考のクセ」を知る</li>
-            <li>モヤモヤや悩みの整理・解消</li>
-            <li>「あなたらしさ」「自分」を見つける</li>
-          </ul>
-          <ul>
-            <li>将来の夢や目標を一緒に見つける</li>
-            <li>あなたの強みや特技を引き出す</li>
-            <li>新しい「視点（考え方）」を届ける</li>
-            <li>一歩踏み出す「勇気」を引き出す</li>
-            <li>思考を柔軟にしていくサポート</li>
-          </ul>
-        </div>
+  <section class="card intro">
+    <h2 class="page-title">自己紹介</h2>
+    <div class="title-rule"></div>
+    <div class="name-block">
+      <p class="name-role">すまいるこーち</p>
+      <p class="name-main">小山 春子 <span>（おやま はるこ）</span></p>
+    </div>
+    <p>
+      私は、<b>「人はいつからでも変われる」</b>ことを信じています。
+      これまで数多くの方とセッションを行い、徐々に変化していく姿を目の当たりにしてきました。
+      <br>
+      人が変わっていく姿を見るたびに、私の心も喜びと幸せで満たされます。
+      <span class="line-break"></span>
+      セッションを重ねることで、脳の力がゆるみ、考え方や物の捉え方が少しずつ柔軟になっていきます。
+      私は、そんな
+      <b>「変化のきっかけ」</b>をつくるお手伝いをしています。
+      <br>
+      新しい視点や考え方、そして心の奥に眠る想いや力を引き出すサポートをしています。
+    </p>
+    <p>
+      それから、4人の息子の母としての子育て経験や、これまでの人生で感じてきたこと・考えてきたことを通して、
+      誰かの力になりたいと思い活動をしています。
+      <span class="line-break"></span>
+      特に、<b>子育ての悩みや不安を軽くする「きっかけ」を届けたい</b>と思っています。
+      <span class="line-break"></span>
+      私たちが大切にしているのは、人の目を気にせず <b>“自分らしく”</b>生きること。
+      <br>
+      そして、こどもたちのエネルギーを自由に発揮できるような、そんな未来をつくっていきたいと願っています。
+      <br>
+      また、ひとりひとりが<b>「こころが輝くような生き方」</b>を見つけられるようなお手伝いができればと思います。
+      <br>
+      どうぞよろしくお願いします♪
+    </p>
+  </section>
 
+  <section class="card">
+    <h3 class="sec">できること</h3>
+    <p class="sec-note">（NLP・色彩心理・EFカード・TA・ヒプノ・薬膳・腸活・舌診断…）</p>
+    <ul class="can-list">
+      <li>子育てや発達に関するご相談</li>
+      <li>こどもの教育・進路についてのアドバイス</li>
+      <li>あなたの「思考のクセ」を知る</li>
+      <li>モヤモヤや悩みの整理・解消</li>
+      <li>「あなたらしさ」「自分」を見つける</li>
+      <li>将来の夢や目標を一緒に見つける</li>
+      <li>あなたの強みや特技を引き出す</li>
+      <li>新しい「視点（考え方）」を届ける</li>
+      <li>一歩踏み出す「勇気」を引き出す</li>
+      <li>思考を柔軟にしていくサポート</li>
+    </ul>
+  </section>
 
-        <h3>大切にしていること</h3>
-        <p>
-          一番伝えたいこと：自分らしく生きれるヒントは、ここにある。
-          <br>
-          大切にしている言葉：できる！大丈夫！自分のペース！
-          <br>
-          得意なこと：固定概念、思い込みを見直す、変える。話を聴く。
-        </p>
-        <h3>経験・学んできたこと</h3>
-        <p>
-          AIP認定NLPプラクティショナー、ヒプノセラピー、交流分析、ボディライトニング、乳児・児童カウンセラー、発達支援コーチ、色彩心理診断士、ラブプロファイリング、プロファイリング、コミュニケーションアドバイザー、EFカードアドバイザー（エナジーフィーリング）、Empower、ダイエットコーチ、腸活栄養アドバイザー、パーソナル薬膳、舌診断、家庭コーチ®
-        </p>
-        <hr>
-
-        <p>
-          デザイン、事務担当
-          <br>
-          小山瑞樹
-          <span>（おやま みずき）</span>
-          <br>
-          サイトのデザインと事務を担当しています。
-        </p>
+  <section class="card">
+    <h3 class="sec">大切にしていること</h3>
+    <div class="values">
+      <div class="value-row">
+        <span class="value-label">一番伝えたいこと</span>
+        <p>自分らしく生きれるヒントは、ここにある。</p>
       </div>
-    </section>
+      <div class="value-row">
+        <span class="value-label">大切にしている言葉</span>
+        <p>できる！大丈夫！自分のペース！</p>
+      </div>
+      <div class="value-row">
+        <span class="value-label">得意なこと</span>
+        <p>固定概念、思い込みを見直す、変える。話を聴く。</p>
+      </div>
+    </div>
+  </section>
 
-<a class="back" href="index.html">トップページへ戻る</a>
+  <section class="card">
+    <h3 class="sec">経験・学んできたこと</h3>
+    <div class="skills">
+      <span>AIP認定NLPプラクティショナー</span>
+      <span>ヒプノセラピー</span>
+      <span>交流分析</span>
+      <span>ボディライトニング</span>
+      <span>乳児・児童カウンセラー</span>
+      <span>発達支援コーチ</span>
+      <span>色彩心理診断士</span>
+      <span>ラブプロファイリング</span>
+      <span>プロファイリング</span>
+      <span>コミュニケーションアドバイザー</span>
+      <span>EFカードアドバイザー（エナジーフィーリング）</span>
+      <span>Empower</span>
+      <span>ダイエットコーチ</span>
+      <span>腸活栄養アドバイザー</span>
+      <span>パーソナル薬膳</span>
+      <span>舌診断</span>
+      <span>家庭コーチ®</span>
+    </div>
+  </section>
+
+  <section class="card staff">
+    <p class="name-role">デザイン、事務担当</p>
+    <p class="name-main">小山瑞樹 <span>（おやま みずき）</span></p>
+    <p>サイトのデザインと事務を担当しています。</p>
+  </section>
+
+  <a class="back" href="index.html">トップページへ戻る</a>
 </main>
   <script src="js/site-fabs.js" defer></script>
 </body>
