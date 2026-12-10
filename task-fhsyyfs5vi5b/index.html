@@ -100,6 +100,7 @@ background-attachment:fixed;min-height:100dvh}
     </section>
   </div>
   <div id="tab-memo" class="hidden">
+<div id="goals"></div>
   <section class="card">
     <span class="num">メモ</span>
     <h2>今やりたいこと・思いついたこと</h2>
@@ -215,7 +216,8 @@ background-attachment:fixed;min-height:100dvh}
         + (sc.memo ? '<p>' + esc(sc.memo) + '</p>' : '')
         + '<p class="small">' + esc(sc.from||'') + '</p></section>';
     });
-    document.getElementById('schedules').innerHTML = html || '<section class="card"><p>予定はまだありません。</p></section>';
+    document.getElementById('goals').innerHTML='<section class="card"><span class="num">目標</span>'+(d.goals||[]).map(function(g){return '<p><strong>'+esc(g.label)+'</strong><br>'+esc(g.text)+'</p>';}).join('')+'</section>';
+document.getElementById('schedules').innerHTML = html || '<section class="card"><p>予定はまだありません。</p></section>';
   }
   function showMsg(el,text,isError){ el.textContent=text; el.className='msg'+(isError?' error':''); el.style.display='block'; }
   function renderChips(){

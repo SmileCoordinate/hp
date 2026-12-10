@@ -60,6 +60,16 @@ h2{font-size:20px;margin:10px 0 8px}
 <div class="msg" id="msg"></div>
 </section>
 <section class="card">
+<label for="goal1">目標・大きな目的</label>
+<input id="goal1" maxlength="120">
+<label for="goal2">目標・近い目標</label>
+<input id="goal2" maxlength="120">
+<label for="goal3">目標・その先</label>
+<input id="goal3" maxlength="120">
+<button id="send-goal">目標を更新する</button>
+<div class="msg" id="msg-goal"></div>
+</section>
+<section class="card">
 <label for="schDate">予定の日付</label><input type="date" id="schDate">
 <label for="schStart">開始</label><input type="time" id="schStart">
 <label for="schEnd">終了</label><input type="time" id="schEnd">
@@ -98,7 +108,8 @@ __script.src=ENDPOINT+'?admin='+encodeURIComponent(ADMIN_KEY)+'&callback=__admin
 __script.onerror=function(){document.getElementById('replies').innerHTML='<section class="card"><p>返答を読み込めませんでした。開き直してください。</p></section>';};
 document.body.appendChild(__script);
 fetch('../task-fhsyyfs5vi5b/tasks.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
- document.getElementById('current').innerHTML=(d.shares||[]).map(function(sh){
+ (d.goals||[]).forEach(function(g,i){var el=document.getElementById('goal'+(i+1));if(el)el.value=g.text;});
+document.getElementById('current').innerHTML=(d.shares||[]).map(function(sh){
   return '<section class="card"><span class="num">'+esc(sh.date)+'　'+esc(sh.from)+'</span><h2>'+esc(sh.title)+'</h2><p>'+esc(sh.body)+'</p></section>';
  }).join('');
 }).catch(function(){});
@@ -112,6 +123,15 @@ document.getElementById('send').addEventListener('click',function(){
  .then(function(){btn.disabled=false;btn.textContent='考えの共有へ送る';document.getElementById('title').value='';document.getElementById('body').value='';
   msg.textContent='送りました。母画面への反映はMuseの確認（30分ごと）で行います。';msg.className='msg';msg.style.display='block';})
  .catch(function(){btn.disabled=false;btn.textContent='考えの共有へ送る';msg.textContent='送れませんでした。もう一度試してください。';msg.className='msg error';msg.style.display='block';});
+});
+document.getElementById('send-goal').addEventListener('click',function(){
+ var g1=document.getElementById('goal1').value.trim(),g2=document.getElementById('goal2').value.trim(),g3=document.getElementById('goal3').value.trim();
+ var msg=document.getElementById('msg-goal');
+ if(!g1&&!g2&&!g3){msg.textContent='目標を入れてください。';return;}
+ msg.textContent='送信中です…';
+ fetch(ENDPOINT,{method:'POST',mode:'no-cors',credentials:'omit',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({key:ADMIN_KEY,type:'mizuki_goal',goal1:g1,goal2:g2,goal3:g3}).toString()}).then(function(){
+  msg.textContent='目標を更新しました。母画面への反映は30分ごとの確認で行います。';
+ }).catch(function(){msg.textContent='送信できませんでした。もう一度お試しください。';});
 });
 document.getElementById('schSend').addEventListener('click',function(){
  var btn=this,msg=document.getElementById('schMsg');
