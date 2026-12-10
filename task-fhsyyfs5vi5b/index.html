@@ -24,7 +24,10 @@
   button.selected{background:#e8842c;border-color:#e8842c;color:#fff;font-weight:700}
   button.send{background:#3d3a34;color:#fff;border-color:#3d3a34;width:100%;font-weight:700;margin-top:12px}
   button:disabled{opacity:.55;cursor:wait}
-  textarea{width:100%;font:inherit;font-size:17px;line-height:1.7;border:1px solid #d8c7a8;border-radius:16px;padding:14px;background:#fff;resize:vertical}
+  textarea,input{width:100%;font:inherit;font-size:17px;line-height:1.7;border:1px solid #d8c7a8;border-radius:16px;padding:14px;background:#fff}
+  textarea{resize:vertical}
+  label{font-weight:700;color:#c25e10;display:block;margin:14px 0 6px}
+  .row{display:flex;gap:10px}.row>div{flex:1}
   .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
   .chips button{font-size:16px;padding:9px 16px;min-height:48px}
   .msg{display:none;border-radius:16px;padding:14px 16px;margin-top:14px;background:#eef6e8;border:1px solid #cfe3c2;font-size:16px}
@@ -46,12 +49,27 @@
   <nav class="tabs">
     <button type="button" data-tab="tasks" class="selected">●<br>今やること</button>
     <button type="button" data-tab="shares">○<br>考えの共有</button>
-    <button type="button" data-tab="memo">◇<br>思いつきメモ</button>
+    <button type="button" data-tab="schedule">▦<br>予定</button>
+    <button type="button" data-tab="memo">◇<br>メモ</button>
   </nav>
   <div id="tab-tasks"><div id="tasks"></div></div>
   <div id="tab-shares" class="hidden">
     <p class="small">瑞樹・Muse・春子さんの考えを置く場所です。気になるものには「わかった／考えたい／話したい」と一言で返してください。</p>
     <div id="shares"></div>
+  </div>
+  <div id="tab-schedule" class="hidden">
+    <p class="small">瑞樹と春子さんの予定を共有する場所です。予定を入れたいときは下から送ってください。確認後にここへ載ります。</p>
+    <div id="schedules"></div>
+    <section class="card">
+      <span class="num">予定を入れる</span>
+      <label for="schDate">日付</label><input type="date" id="schDate">
+      <div class="row"><div><label for="schStart">開始</label><input type="time" id="schStart"></div>
+      <div><label for="schEnd">終了</label><input type="time" id="schEnd"></div></div>
+      <label for="schTitle">予定</label><input id="schTitle" maxlength="200" placeholder="例：セミナーの打ち合わせ">
+      <label for="schMemo">場所・メモ</label><textarea id="schMemo" rows="2" maxlength="1000" placeholder="場所や持ち物など"></textarea>
+      <button type="button" class="send" id="schSend">予定を送る</button>
+      <div class="msg" id="schMsg"></div>
+    </section>
   </div>
   <div id="tab-memo" class="hidden">
   <section class="card">
@@ -71,7 +89,7 @@
 <script>
   var ACCESS_KEY = "Y0cUl-h066GVb3a-qwdSPyaFPdj_znvWMhFCmyt7_ws";
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbxg-E669gLZhN4XZP7xbLEGrF1_Qq9mz9AdFIIevDPYq8cgX2F2OSksGOZvk9x93XuOHQ/exec";
-  var data = {purpose:'',tasks:[],shares:[],updatedAt:''};
+  var data = {purpose:'',tasks:[],shares:[],schedules:[],updatedAt:''};
   var selectedReaction = {};
   var selectedStatus = {};
   var ideaCategory = '思いついたこと';
@@ -104,6 +122,7 @@
     document.getElementById('tasks').innerHTML = html || '<section class="card"><p>今やることはありません。</p></section>';
     bindTaskButtons();
     renderShares();
+    renderSchedules();
   }
   function renderShares(){
     var html = '';
@@ -159,6 +178,17 @@
       });
     });
   }
+  function renderSchedules(){
+    var html='';
+    (data.schedules||[]).forEach(function(sc){
+      html += '<section class="card"><span class="num">' + esc(sc.date)
+        + (sc.start ? '　' + esc(sc.start) + (sc.end ? '〜' + esc(sc.end) : '') : '')
+        + '</span><h2>' + esc(sc.title) + '</h2>'
+        + (sc.memo ? '<p>' + esc(sc.memo) + '</p>' : '')
+        + '<p class="small">' + esc(sc.from||'') + '</p></section>';
+    });
+    document.getElementById('schedules').innerHTML = html || '<section class="card"><p>予定はまだありません。</p></section>';
+  }
   function showMsg(el,text,isError){ el.textContent=text; el.className='msg'+(isError?' error':''); el.style.display='block'; }
   function renderChips(){
     document.getElementById('ideaChips').innerHTML = categories.map(function(c){
@@ -186,16 +216,25 @@
       .then(function(res){ data=res; render(); })
       .catch(function(){});
   }
+  document.getElementById('schSend').addEventListener('click',function(){
+    var btn=this,msg=document.getElementById('schMsg');
+    var date=document.getElementById('schDate').value,title=document.getElementById('schTitle').value.trim();
+    if(!date||!title){showMsg(msg,'日付と予定を入れてください。',true);return;}
+    btn.disabled=true;btn.textContent='送っています…';
+    sendUpdate({type:'schedule',date:date,start:document.getElementById('schStart').value,end:document.getElementById('schEnd').value,title:title,memo:document.getElementById('schMemo').value})
+      .then(function(){btn.disabled=false;btn.textContent='予定を送る';document.getElementById('schTitle').value='';document.getElementById('schMemo').value='';showMsg(msg,'送りました。確認後に予定へ載ります。',false);})
+      .catch(function(){btn.disabled=false;btn.textContent='予定を送る';showMsg(msg,'送れませんでした。もう一度試してください。',true);});
+  });
   document.getElementById('refresh').addEventListener('click',refresh);
   // 入力中は上書きしない。5分ごとに、メモ欄が空のときだけ自動更新する。
   setInterval(function(){
-    var typing = Array.prototype.some.call(document.querySelectorAll('textarea'),function(t){return t.value.trim();});
+    var typing = Array.prototype.some.call(document.querySelectorAll('textarea,input'),function(t){return t.value.trim();});
     if(!typing) refresh();
   }, 5*60*1000);
   document.querySelectorAll('.tabs button').forEach(function(btn){
     btn.addEventListener('click', function(){
       document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.toggle('selected', b === btn); });
-      ['tasks','shares','memo'].forEach(function(name){
+      ['tasks','shares','schedule','memo'].forEach(function(name){
         document.getElementById('tab-' + name).classList.toggle('hidden', name !== btn.getAttribute('data-tab'));
       });
     });

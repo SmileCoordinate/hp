@@ -29,6 +29,15 @@ h2{font-size:20px;margin:10px 0 8px}
 <button id="send">考えの共有へ送る</button>
 <div class="msg" id="msg"></div>
 </section>
+<section class="card">
+<label for="schDate">予定の日付</label><input type="date" id="schDate">
+<label for="schStart">開始</label><input type="time" id="schStart">
+<label for="schEnd">終了</label><input type="time" id="schEnd">
+<label for="schTitle">予定</label><input id="schTitle" maxlength="200" placeholder="例：サイトの打ち合わせ">
+<label for="schMemo">場所・メモ</label><textarea id="schMemo" rows="2" maxlength="1000"></textarea>
+<button id="schSend">予定を共有する</button>
+<div class="msg" id="schMsg"></div>
+</section>
 <h2>今載っている考え</h2>
 <div id="current"></div>
 <p class="small">このリンクは瑞樹専用です。春子さんへは渡さないでください。</p>
@@ -51,5 +60,16 @@ document.getElementById('send').addEventListener('click',function(){
  .then(function(){btn.disabled=false;btn.textContent='考えの共有へ送る';document.getElementById('title').value='';document.getElementById('body').value='';
   msg.textContent='送りました。母画面への反映はMuseの確認（30分ごと）で行います。';msg.className='msg';msg.style.display='block';})
  .catch(function(){btn.disabled=false;btn.textContent='考えの共有へ送る';msg.textContent='送れませんでした。もう一度試してください。';msg.className='msg error';msg.style.display='block';});
+});
+document.getElementById('schSend').addEventListener('click',function(){
+ var btn=this,msg=document.getElementById('schMsg');
+ var date=document.getElementById('schDate').value,title=document.getElementById('schTitle').value.trim();
+ if(!date||!title){msg.textContent='日付と予定を入れてください。';msg.className='msg error';msg.style.display='block';return;}
+ btn.disabled=true;btn.textContent='送っています…';
+ fetch(ENDPOINT,{method:'POST',mode:'no-cors',credentials:'omit',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+  body:new URLSearchParams({key:ADMIN_KEY,type:'mizuki_schedule',date:date,start:document.getElementById('schStart').value,end:document.getElementById('schEnd').value,title:title,memo:document.getElementById('schMemo').value}).toString()})
+ .then(function(){btn.disabled=false;btn.textContent='予定を共有する';document.getElementById('schTitle').value='';document.getElementById('schMemo').value='';
+  msg.textContent='送りました。母画面への反映はMuseの確認（30分ごと）で行います。';msg.className='msg';msg.style.display='block';})
+ .catch(function(){btn.disabled=false;btn.textContent='予定を共有する';msg.textContent='送れませんでした。もう一度試してください。';msg.className='msg error';msg.style.display='block';});
 });
 </script></body></html>
