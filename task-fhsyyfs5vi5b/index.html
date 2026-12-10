@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>春子さんの今やること</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f7f1e5;color:#3d3a34;font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","Hiragino Sans",sans-serif;line-height:1.75}
+  main{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+  h1{font-size:30px;margin:0 0 8px;letter-spacing:.04em}
+  .purpose{font-size:17px;margin:0 0 8px}
+  .meta{font-size:14px;color:#7a7264;margin-bottom:22px}
+  .card{background:#fffdf9;border:1px solid #eadfc9;border-radius:24px;padding:24px 22px;margin:18px 0;box-shadow:0 10px 24px rgba(90,70,40,.08)}
+  .num{display:inline-block;background:#f3dfc2;color:#8a4b12;border-radius:999px;padding:2px 14px;font-weight:700;font-size:14px}
+  h2{font-size:24px;margin:12px 0 14px;line-height:1.45}
+  .label{font-weight:700;color:#c25e10;margin-top:16px}
+  p{margin:4px 0;font-size:17px}
+  .buttons{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 12px}
+  button{font:inherit;cursor:pointer;border-radius:999px;border:2px solid #d8c7a8;background:#fff;padding:12px 22px;font-size:18px;min-height:56px}
+  button.selected{background:#e8842c;border-color:#e8842c;color:#fff;font-weight:700}
+  button.send{background:#3d3a34;color:#fff;border-color:#3d3a34;width:100%;font-weight:700;margin-top:12px}
+  button:disabled{opacity:.55;cursor:wait}
+  textarea{width:100%;font:inherit;font-size:17px;line-height:1.7;border:1px solid #d8c7a8;border-radius:16px;padding:14px;background:#fff;resize:vertical}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .chips button{font-size:16px;padding:9px 16px;min-height:48px}
+  .msg{display:none;border-radius:16px;padding:14px 16px;margin-top:14px;background:#eef6e8;border:1px solid #cfe3c2;font-size:16px}
+  .msg.error{background:#fdeeee;border-color:#f2c9c9}
+  .small{font-size:14px;color:#7a7264}
+  .refresh{width:100%;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <h1>春子さんの今やること</h1>
+  <p class="purpose" id="purpose"></p>
+  <div class="meta">Museからの提案・瑞樹承認済み　<span id="updatedAt"></span></div>
+  <div id="tasks"></div>
+
+  <section class="card">
+    <span class="num">メモ</span>
+    <h2>今やりたいこと・思いついたこと</h2>
+    <p>この中にないことや、ふと思いついたことも、そのまま送ってください。Museと瑞樹で確認して、次にやることへ入れるか決めます。</p>
+    <div class="chips" id="ideaChips"></div>
+    <textarea id="ideaText" rows="4" maxlength="2000" placeholder="思いついたことを書いてください"></textarea>
+    <button class="send" id="ideaSend">メモを送る</button>
+    <div class="msg" id="ideaMsg"></div>
+  </section>
+
+  <button class="refresh" id="refresh">最新の内容に更新する</button>
+  <p class="small">次の候補は、Museが提案し瑞樹が承認した後にここへ出ます。相談者の名前や相談内容は書かないでください。</p>
+</main>
+<script>
+  var ACCESS_KEY = "Y0cUl-h066GVb3a-qwdSPyaFPdj_znvWMhFCmyt7_ws";
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbxg-E669gLZhN4XZP7xbLEGrF1_Qq9mz9AdFIIevDPYq8cgX2F2OSksGOZvk9x93XuOHQ/exec";
+  var data = {purpose:'',tasks:[],updatedAt:''};
+  var selectedStatus = {};
+  var ideaCategory = '思いついたこと';
+  var categories = ['今やりたいこと','この中にないこと','思いついたこと','困っていること','その他'];
+
+  function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function render(){
+    document.getElementById('purpose').textContent = data.purpose || '';
+    document.getElementById('updatedAt').textContent = data.updatedAt ? '更新 ' + data.updatedAt : '';
+    var html = '';
+    data.tasks.forEach(function(t, idx){
+      selectedStatus[t.id] = ['できた','途中','困った'].indexOf(t.status) >= 0 ? t.status : '';
+      html += '<section class="card">'
+        + '<span class="num">優先度 ' + esc(t.priority) + '　目安 ' + esc(t.estimate) + '</span>'
+        + '<h2>' + esc(t.title) + '</h2>'
+        + '<div class="label">なぜ今やるか（Museの意見）</div><p>' + esc(t.why) + '</p>'
+        + '<div class="label">最初の一歩</div><p>' + esc(t.firstStep) + '</p>'
+        + '<div class="label">終わりの条件</div><p>' + esc(t.doneWhen) + '</p>'
+        + '<div class="label">迷ったとき</div><p>' + esc(t.ifStuck) + '</p>'
+        + '<div class="buttons">'
+        + ['できた','途中','困った'].map(function(s){
+            return '<button type="button" data-task="' + esc(t.id) + '" data-status="' + s + '" class="statusBtn' + (selectedStatus[t.id]===s?' selected':'') + '">' + s + '</button>';
+          }).join('')
+        + '</div>'
+        + '<textarea rows="2" maxlength="1000" id="memo-' + esc(t.id) + '" placeholder="一言メモ（なくても大丈夫です）"></textarea>'
+        + '<button type="button" class="send taskSend" data-task="' + esc(t.id) + '">この内容を送る</button>'
+        + '<div class="msg" id="msg-' + esc(t.id) + '"></div>'
+        + '</section>';
+    });
+    document.getElementById('tasks').innerHTML = html || '<section class="card"><p>今やることはありません。</p></section>';
+    bindTaskButtons();
+  }
+  function bindTaskButtons(){
+    document.querySelectorAll('.statusBtn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.getAttribute('data-task');
+        selectedStatus[id] = btn.getAttribute('data-status');
+        document.querySelectorAll('.statusBtn[data-task="' + id + '"]').forEach(function(b){ b.classList.toggle('selected', b === btn); });
+      });
+    });
+    document.querySelectorAll('.taskSend').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.getAttribute('data-task');
+        var msg = document.getElementById('msg-' + id);
+        if(!selectedStatus[id]){ showMsg(msg, '「できた／途中／困った」のどれかを選んでください。', true); return; }
+        btn.disabled = true; btn.textContent = '送っています…';
+        sendUpdate({type:'task',taskId:id,status:selectedStatus[id],memo:document.getElementById('memo-'+id).value}).then(function(){ btn.disabled=false; btn.textContent='この内容を送る'; showMsg(msg,'送りました。ありがとうございます。',false); }).catch(function(){ btn.disabled=false; btn.textContent='この内容を送る'; showMsg(msg,'送れませんでした。もう一度試してください。',true); });
+      });
+    });
+  }
+  function showMsg(el,text,isError){ el.textContent=text; el.className='msg'+(isError?' error':''); el.style.display='block'; }
+  function renderChips(){
+    document.getElementById('ideaChips').innerHTML = categories.map(function(c){
+      return '<button type="button" data-cat="'+c+'" class="'+(c===ideaCategory?'selected':'')+'">'+c+'</button>';
+    }).join('');
+    document.querySelectorAll('#ideaChips button').forEach(function(btn){
+      btn.addEventListener('click',function(){ ideaCategory=btn.getAttribute('data-cat'); renderChips(); });
+    });
+  }
+  document.getElementById('ideaSend').addEventListener('click',function(){
+    var btn=this, msg=document.getElementById('ideaMsg'), text=document.getElementById('ideaText').value.trim();
+    if(!text){ showMsg(msg,'メモを書いてください。',true); return; }
+    btn.disabled=true; btn.textContent='送っています…';
+    sendUpdate({type:'idea',category:ideaCategory,content:text}).then(function(){ btn.disabled=false; btn.textContent='メモを送る'; document.getElementById('ideaText').value=''; showMsg(msg,'送りました。ありがとうございます。',false); }).catch(function(){ btn.disabled=false; btn.textContent='メモを送る'; showMsg(msg,'送れませんでした。もう一度試してください。',true); });
+  });
+  function sendUpdate(payload){
+    payload.key = ACCESS_KEY;
+    return fetch(ENDPOINT, {method:'POST', mode:'no-cors', credentials:'omit',
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:new URLSearchParams(payload).toString()});
+  }
+  function refresh(){
+    fetch('tasks.json?t=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(res){ data=res; render(); })
+      .catch(function(){});
+  }
+  document.getElementById('refresh').addEventListener('click',refresh);
+  // 入力中は上書きしない。5分ごとに、メモ欄が空のときだけ自動更新する。
+  setInterval(function(){
+    var typing = Array.prototype.some.call(document.querySelectorAll('textarea'),function(t){return t.value.trim();});
+    if(!typing) refresh();
+  }, 5*60*1000);
+  renderChips(); refresh();
+</script>
+</body>
+</html>
