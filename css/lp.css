@@ -2238,3 +2238,188 @@ body::after {
     color: #3d3a34;
     box-shadow: 0 -8px 22px rgba(190, 175, 150, 0.45);
 }
+
+/* ===== 申込以外のボタンもトレース形に統一 ===== */
+.btn, .bento-more, .button, .submit-btn {
+    background: #FCFAF6;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 10px 10px 20px rgba(217, 207, 188, 0.85), -8px -8px 16px rgba(255, 255, 255, 0.9);
+    color: #3d3a34;
+    text-decoration: none;
+}
+.bento-card .bento-more {
+    background: inherit;
+}
+.hero-cta-line {
+    background: #FCFAF6;
+    border: 1px solid rgba(6, 199, 85, 0.45);
+    border-radius: 28px;
+    box-shadow: 18px 18px 30px rgba(217, 207, 188, 0.9), -12px -12px 24px rgba(255, 255, 255, 0.9);
+    color: #3d3a34;
+}
+
+/* ===== 申込ボタンはオレンジに戻す ===== */
+.hero-cta-main {
+    background: linear-gradient(160deg, rgba(255, 205, 165, 0.85), rgba(253, 161, 68, 0.75));
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 999px;
+    box-shadow: 0 18px 34px rgba(200, 120, 40, 0.35), 0 4px 0 rgba(180, 110, 40, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    color: #3d3a34;
+}
+.pricing-cta .hero-cta-main {
+    border-radius: 999px;
+}
+.sticky-cta a {
+    background: linear-gradient(160deg, rgba(255, 205, 165, 0.9), rgba(253, 161, 68, 0.85));
+    color: #3d3a34;
+    box-shadow: 0 -6px 18px rgba(200, 120, 40, 0.25);
+}
+
+/* ===== 診断ボタンの重ね板を外して統一 ===== */
+.btn::after {
+    display: none;
+}
+.btn:hover {
+    background: #FCFAF6;
+    color: #3d3a34;
+}
+
+/* ===== 余白への装飾（金のリングと点） ===== */
+.bento-card::before, .pricing-card::before {
+    content: "";
+    position: absolute;
+    background: transparent;
+    left: auto;
+    top: auto;
+    right: 12px;
+    bottom: 12px;
+    width: 58px;
+    height: 58px;
+    border: 2px solid rgba(201, 162, 75, 0.28);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.pricing-card {
+    position: relative;
+}
+.bento-card {
+    background-image:
+        radial-gradient(circle at calc(100% - 26px) 22px, rgba(201, 162, 75, 0.5) 2.5px, transparent 3.2px),
+        radial-gradient(circle at calc(100% - 44px) 38px, rgba(201, 162, 75, 0.4) 2px, transparent 2.6px),
+        radial-gradient(circle at calc(100% - 20px) 52px, rgba(201, 162, 75, 0.35) 1.8px, transparent 2.4px);
+    background-repeat: no-repeat;
+}
+
+.pricing-card:last-of-type::before {
+    display: none;
+}
+
+/* ===== ベントのボタンを幅いっぱいに（横の余白をなくす） ===== */
+.bento-more {
+    display: block;
+    text-align: center;
+}
+.bento-card::before {
+    display: none;
+}
+
+/* ===== 基礎の統一（画面幅ごとの基礎値） ===== */
+/* SP（〜768px） */
+:root {
+    --r-card: 28px;
+    --r-btn: 24px;
+    --r-small: 12px;
+    --sec-py: 40px;
+    --sec-gap: 16px;
+    --sec-px: 16px;
+    --fs-h2: 2.4rem;
+    --fs-h3: 1.8rem;
+    --shadow-card: 0 10px 24px rgba(110, 122, 145, 0.10);
+    --shadow-up: 18px 18px 30px rgba(217, 207, 188, 0.9), -12px -12px 24px rgba(255, 255, 255, 0.9);
+    --shadow-up-s: 10px 10px 20px rgba(217, 207, 188, 0.85), -8px -8px 16px rgba(255, 255, 255, 0.9);
+}
+/* TAB（769〜1299px） */
+@media (min-width: 769px) {
+    :root {
+        --r-card: 32px;
+        --r-btn: 28px;
+        --r-small: 16px;
+        --sec-py: 56px;
+        --sec-gap: 24px;
+        --sec-px: 24px;
+        --fs-h2: 2.6rem;
+        --fs-h3: 2rem;
+    }
+}
+/* 余白：セクションの上下と間隔は基礎値で統一 */
+.for-you, .about-mind, .about-us, .pricing, .contact, .faq, .voice, .service {
+    padding: var(--sec-py) var(--sec-px);
+    margin: var(--sec-gap) auto;
+}
+.bento {
+    gap: 16px;
+}
+/* 文字：見出しの系統 */
+.bgfont_h2 {
+    font-size: var(--fs-h2);
+}
+.bento-card h3, .pricing-card h3 {
+    font-size: var(--fs-h3);
+}
+/* 角丸と影：カード */
+.bento-card, .pricing-card, .voice li, .accordion-item {
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-card);
+}
+.for-you-list li, .mind-list li {
+    border-radius: var(--r-small);
+    box-shadow: var(--shadow-card);
+}
+/* 角丸と影：ボタン（申込のオレンジは色と影を維持し、角丸だけ統一） */
+.hero-cta-main, .hero-cta-line {
+    border-radius: var(--r-btn);
+}
+.hero-cta-line {
+    box-shadow: var(--shadow-up);
+}
+.btn, .bento-more {
+    border-radius: var(--r-btn);
+    box-shadow: var(--shadow-up-s);
+}
+.icon-chip {
+    border-radius: var(--r-small);
+}
+
+
+/* ===== ベントの整え（ボタンを下端にそろえる） ===== */
+.bento-card {
+    display: flex;
+    flex-direction: column;
+}
+.bento-more {
+    margin-top: auto;
+}
+
+/* ===== ベントのボタンの影をカードの背景色に合わせる ===== */
+.bento-wide .bento-more {
+    box-shadow: 8px 8px 16px rgba(190, 168, 110, 0.65), -6px -6px 12px rgba(255, 255, 255, 0.5);
+}
+.bento-orange .bento-more {
+    box-shadow: 8px 8px 16px rgba(196, 142, 84, 0.6), -6px -6px 12px rgba(255, 255, 255, 0.5);
+}
+.bento-card:nth-child(3) .bento-more {
+    box-shadow: 8px 8px 16px rgba(198, 155, 128, 0.6), -6px -6px 12px rgba(255, 255, 255, 0.5);
+}
+.bento-green .bento-more {
+    box-shadow: 8px 8px 16px rgba(140, 175, 132, 0.6), -6px -6px 12px rgba(255, 255, 255, 0.5);
+}
+.bento-line .bento-more {
+    box-shadow: 8px 8px 16px rgba(146, 180, 150, 0.6), -6px -6px 12px rgba(255, 255, 255, 0.5);
+}
+
+.bento-wide .bento-more { border-color: rgba(190, 168, 110, 0.4); }
+.bento-orange .bento-more { border-color: rgba(196, 142, 84, 0.4); }
+.bento-card:nth-child(3) .bento-more { border-color: rgba(198, 155, 128, 0.4); }
+.bento-green .bento-more { border-color: rgba(140, 175, 132, 0.4); }
+.bento-line .bento-more { border-color: rgba(146, 180, 150, 0.4); }

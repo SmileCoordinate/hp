@@ -173,3 +173,14 @@ footer {
 .contents-cta .btn::after {
     width: calc(100% - 15px);
 }
+
+/* ===== 基礎の統一：申込ボタンはオレンジ ===== */
+.contents-cta .btn {
+    background: linear-gradient(160deg, rgba(255, 205, 165, 0.85), rgba(253, 161, 68, 0.75));
+    border-radius: 28px;
+    box-shadow: 0 18px 34px rgba(200, 120, 40, 0.35), 0 4px 0 rgba(180, 110, 40, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    color: #3d3a34;
+}
+.contents-cta .btn::after {
+    display: none;
+}

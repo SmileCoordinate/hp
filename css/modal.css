@@ -242,3 +242,11 @@
    }
 
 }
+
+/* ===== ボタンの統一（トレース形） ===== */
+.button {
+    background: #FCFAF6;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: var(--r-btn, 28px);
+    box-shadow: 10px 10px 20px rgba(217, 207, 188, 0.85), -8px -8px 16px rgba(255, 255, 255, 0.9);
+}
