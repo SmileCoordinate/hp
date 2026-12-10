@@ -299,3 +299,52 @@ h2 {
 .back-link:active {
     transform: scale(0.97);
 }
+
+/* ===== 診断のデザイン統一（ボタン・進み具合） ===== */
+#question-container button,
+#result-container button {
+    background: #FCFAF6;
+    color: #3d3a34;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 28px;
+    box-shadow: 8px 8px 16px rgba(217, 207, 188, 0.9), -6px -6px 12px rgba(255, 255, 255, 0.9);
+}
+#question-container button:hover,
+#result-container button:hover {
+    background: #FDEBD8;
+    color: #3d3a34;
+    box-shadow: 8px 8px 16px rgba(217, 207, 188, 0.9), -6px -6px 12px rgba(255, 255, 255, 0.9);
+    transform: none;
+}
+#question-container button:active,
+#result-container button:active {
+    transform: scale(0.97);
+}
+#question-container button:focus,
+#result-container button:focus {
+    outline: 2px solid #E8A15C;
+    outline-offset: 2px;
+}
+.diag-progress {
+    margin-bottom: 2rem;
+}
+.diag-progress-label {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #8A6D3B;
+    margin: 0 0 0.8rem;
+    letter-spacing: 0.08em;
+}
+.diag-progress-track {
+    height: 8px;
+    border-radius: 999px;
+    background: #F1E9DC;
+    overflow: hidden;
+}
+.diag-progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #F5A623, #E2703A);
+    transition: width 0.5s ease;
+}

@@ -426,3 +426,33 @@ input:-webkit-autofill:focus {
    }
    /*===================== モーダルウィンドウ =====================*/
 }
+
+/* ===== フォームの基礎値統一 ===== */
+.contact-form .input-text {
+    border: 1px solid #E4DCCB;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(110, 122, 145, 0.08);
+}
+.contact-form .input-text:focus {
+    border-color: #E8A15C;
+    box-shadow: 0 0 0 3px rgba(232, 161, 92, 0.25);
+}
+.radio-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.6rem;
+    border: 1px solid #E4DCCB;
+    border-radius: 999px;
+    background: #FFFDF9;
+    cursor: pointer;
+}
+.radio-group label:has(input:checked) {
+    background: #FDEBD8;
+    border-color: #E8A15C;
+}
+@media (min-width: 769px) {
+    .contact-form .input-text {
+        border-radius: 16px;
+    }
+}

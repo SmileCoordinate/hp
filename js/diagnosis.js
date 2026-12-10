@@ -254,6 +254,27 @@ function displayQuestion() {
       return;
    }
 
+   // 進み具合の表示を更新
+   const progressLabel = questionContainer.querySelector(".diag-progress-label");
+   const progressFill = questionContainer.querySelector(".diag-progress-fill");
+   if (progressLabel && progressFill) {
+      const routeTotal = (start) => {
+         let n = 0, cur = start, guard = 0;
+         while (questions[cur] && guard < 30) {
+            n++;
+            const nx = questions[cur].next(1);
+            if (nx === 99 || !questions[nx]) break;
+            cur = nx; guard++;
+         }
+         return n;
+      };
+      const start = currentQuestion === 1 ? 11 : Math.floor(currentQuestion / 10) * 10 + 1;
+      const total = 1 + routeTotal(start);
+      const step = Object.keys(selectedAnswers).length + 1;
+      progressLabel.textContent = `質問 ${step} / ${total}`;
+      progressFill.style.width = `${Math.round((step / total) * 100)}%`;
+   }
+
    const questionText = questionContainer.querySelector(".question");
    const optionsContainer = questionContainer.querySelector(".options");
 
