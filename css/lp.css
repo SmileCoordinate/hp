@@ -1973,3 +1973,121 @@ body::after {
 .bgfont_h2::before {
     color: rgba(110, 135, 160, 0.40);
 }
+
+/* ===== カード型レイアウト（全体を見やすく） ===== */
+/* セクション自体を浮かぶカードに */
+.for-you, .about-mind, .about-us, .pricing, .contact, .faq {
+    background: rgba(250, 247, 241, 0.9);
+    border-radius: 44px;
+    box-shadow: 18px 18px 34px rgba(166, 152, 128, 0.30), -12px -12px 28px rgba(255, 255, 255, 0.85);
+    max-width: min(880px, calc(100% - 28px));
+    margin-left: auto;
+    margin-right: auto;
+}
+/* リストの項目を1件ずつのカードに */
+.for-you-list, .mind-list {
+    list-style: none;
+    padding-left: 0;
+    display: grid;
+    gap: 12px;
+}
+.for-you-list li, .mind-list li {
+    background: #FDFBF7;
+    border-radius: 20px;
+    padding: 16px 18px 16px 54px;
+    box-shadow: 10px 10px 20px rgba(166, 152, 128, 0.28), -8px -8px 18px rgba(255, 255, 255, 0.9);
+    position: relative;
+    line-height: 1.7;
+    margin: 0;
+}
+.for-you-list li::before, .mind-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #FBD9B8, #F2A56B);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 4px 4px 8px rgba(166, 152, 128, 0.30);
+}
+
+.for-you-list li, .mind-list li {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.mind-list {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* ===== 参考デザインへの寄せ（ニューモーフ影仕様＋パステルカード） ===== */
+body {
+    background: linear-gradient(165deg, #E9EFF4 0%, #F1EEE8 55%, #F8EFE2 100%);
+}
+/* 影は参考ピンの仕様（右下にブルーグレーの影・左上に白い光、ぼかし30px） */
+.bento-card, .pricing-card, .voice li, .accordion-item,
+.for-you, .about-mind, .about-us, .pricing, .contact, .faq, .service, .voice {
+    box-shadow: 18px 18px 30px rgba(163, 177, 198, 0.45), -18px -18px 30px rgba(255, 255, 255, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+/* リストカード：参考ピンのように1枚ごとにパステルの色を変える */
+.for-you-list li:nth-child(5n+1), .mind-list li:nth-child(5n+1) { background: #FDEBD8; }
+.for-you-list li:nth-child(5n+2), .mind-list li:nth-child(5n+2) { background: #E8F3E5; }
+.for-you-list li:nth-child(5n+3), .mind-list li:nth-child(5n+3) { background: #FBEFE9; }
+.for-you-list li:nth-child(5n+4), .mind-list li:nth-child(5n+4) { background: #FBF4E2; }
+.for-you-list li:nth-child(5n+5), .mind-list li:nth-child(5n+5) { background: #E9F0F7; }
+.for-you-list li, .mind-list li {
+    box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.40), -10px -10px 22px rgba(255, 255, 255, 0.9);
+}
+/* ベント：色を少し深くして参考ピンの配色に寄せる */
+.bento-card { background: #F9E4DA; }
+.bento-wide { background: #F9EDD2; }
+.bento-orange { background: #FBDDBE; }
+.bento-green { background: #DFF0DC; }
+.bento-line { background: #E4F2E6; }
+/* FVのガラスパネルに金の波線（Nature-Tech風） */
+.gc1 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M0 38 Q 25 18 50 32 T 100 26' fill='none' stroke='%23C9A24B' stroke-width='2.4'/%3E%3Cpath d='M0 46 Q 25 28 50 40 T 100 34' fill='none' stroke='%23C9A24B' stroke-width='1.2' opacity='0.6'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+/* ===== 装飾をスタイリッシュに（金の細線とリングへ） ===== */
+/* キラキラ星→金の細いリングと小さな点に */
+.deco-sparkle {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%23C9A24B' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+    animation: sc-twinkle 5.5s ease-in-out infinite;
+    opacity: 0.75;
+}
+.ds1 { width: 20px; height: 20px; }
+.ds2 {
+    width: 12px; height: 12px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='5' fill='%23C9A24B'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ds3 { width: 14px; height: 14px; }
+/* マスキングテープと猫の足跡は外す */
+.card-tape, .paw-trail {
+    display: none;
+}
+/* 感想カードの波線：太いオレンジ→金の細線に */
+.card-wave path {
+    stroke: #C9A24B;
+    stroke-width: 2.2;
+    opacity: 0.55;
+}
+/* 見出しの下線：太いピーチ→金の細いグラデーション線に */
+.tab h2::after, .for-you h2::after, .about-mind h2::after, .pricing h2::after,
+.voice h2::after, .about-us h2::after, .service h2::after, .contact h2::after, .faq h2::after,
+.bento-card h3::after {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #C9A24B 30%, #C9A24B 70%, transparent);
+    border-radius: 2px;
+}
