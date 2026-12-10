@@ -26,6 +26,26 @@ button:active{transform:translateY(1px);box-shadow:inset 5px 6px 14px rgba(96,78
 .small{font-size:14px;color:#7a7264}
 .num{display:inline-block;background:rgba(255,224,196,.72);border:1px solid rgba(255,255,255,.8);color:#8a4b12;border-radius:999px;padding:3px 14px;font-weight:700;font-size:14px}
 h2{font-size:20px;margin:10px 0 8px}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  .card{animation:rise .55s cubic-bezier(.22,.8,.32,1) both}
+  .card:nth-of-type(2){animation-delay:.06s}
+  .card:nth-of-type(3){animation-delay:.12s}
+  .card:nth-of-type(4){animation-delay:.18s}
+  .card:nth-of-type(5){animation-delay:.24s}
+  section[id^="tab-"]:not(.hidden){animation:fadein .35s ease both}
+  button{transition:transform .18s ease,box-shadow .25s ease,background .25s ease,color .25s ease}
+  @media (hover:hover){
+    button:hover{transform:translateY(-2px);box-shadow:9px 12px 24px rgba(96,78,52,.24),-7px -7px 18px rgba(255,255,255,.9),inset 0 1px 0 rgba(255,255,255,.95)}
+    button.selected:hover{transform:none}
+  }
+  button:active{transform:translateY(1px) scale(.995)}
+  textarea,input{transition:background .25s ease,box-shadow .25s ease}
+  textarea:focus,input:focus{box-shadow:0 0 0 4px rgba(232,132,44,.16)}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
 </style></head><body><main>
 <h1>瑞樹の考えを共有する</h1>
 <h2>春子さんからの返答</h2>

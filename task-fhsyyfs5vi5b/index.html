@@ -47,6 +47,26 @@ background-attachment:fixed;min-height:100dvh}
   @media (min-width:700px){.tabs{left:50%;right:auto;transform:translateX(-50%);width:640px;border:1px solid #eadfc9;border-bottom:none;border-radius:22px 22px 0 0}}
   .hidden{display:none}
   textarea:focus,input:focus{outline:2px solid rgba(232,132,44,.65);outline-offset:1px;background:rgba(255,255,255,.9)}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  .card{animation:rise .55s cubic-bezier(.22,.8,.32,1) both}
+  .card:nth-of-type(2){animation-delay:.06s}
+  .card:nth-of-type(3){animation-delay:.12s}
+  .card:nth-of-type(4){animation-delay:.18s}
+  .card:nth-of-type(5){animation-delay:.24s}
+  section[id^="tab-"]:not(.hidden){animation:fadein .35s ease both}
+  button{transition:transform .18s ease,box-shadow .25s ease,background .25s ease,color .25s ease}
+  @media (hover:hover){
+    button:hover{transform:translateY(-2px);box-shadow:9px 12px 24px rgba(96,78,52,.24),-7px -7px 18px rgba(255,255,255,.9),inset 0 1px 0 rgba(255,255,255,.95)}
+    button.selected:hover{transform:none}
+  }
+  button:active{transform:translateY(1px) scale(.995)}
+  textarea,input{transition:background .25s ease,box-shadow .25s ease}
+  textarea:focus,input:focus{box-shadow:0 0 0 4px rgba(232,132,44,.16)}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
 </style>
 </head>
 <body>
