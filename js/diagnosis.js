@@ -677,7 +677,7 @@ async function sendToServer() {
          .join("\n\n");
       formData.append("advice", advice + "\n\n【あなたの回答】\n" + answersText);
 
-      const response = await fetch("https://script.google.com/macros/s/AKfycbzhxYw9C96Yc2bwS_bDAmSpZBnRcOkpIft7JoHVACqdTfEjYLfsLxBJKvDS3Uc677DP/exec", {
+      const response = await fetch("https://script.google.com/macros/s/AKfycbznCZySzbSA1F0AmanZsm-jl-3TW9TMYOmgUkuJcwyTQqWCyk-ui_KnSIthvBsfhvHv/exec", {
          method: "POST",
          headers: { "Content-Type": "application/x-www-form-urlencoded" },
          body: formData.toString(),
