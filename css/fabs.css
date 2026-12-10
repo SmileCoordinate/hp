@@ -170,3 +170,26 @@
         transition: none;
     }
 }
+
+.sc-share-qr-wrap {
+    margin-top: 14px;
+    text-align: center;
+}
+.sc-share-qr {
+    position: static;
+    display: block;
+    margin: 0 auto;
+    width: 148px;
+    height: 148px;
+    background: #fff;
+    border: 1px solid rgba(176, 106, 30, 0.2);
+    border-radius: 12px;
+    padding: 8px;
+    box-sizing: border-box;
+}
+.sc-share-qr-caption {
+    text-align: center;
+    margin: 6px 0 0;
+    font-size: 12px;
+    opacity: 0.75;
+}

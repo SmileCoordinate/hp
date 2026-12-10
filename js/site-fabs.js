@@ -103,6 +103,7 @@
     sharePanel.setAttribute('aria-label', 'このページをシェア');
     var shareUrl = location.href;
     var shareTitle = document.title;
+    var pageKey = (location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
     sharePanel.innerHTML =
       '<div class="sc-search-head"><span>このページをシェア</span>' +
       '<button type="button" class="sc-share-close" aria-label="シェアを閉じる">×</button></div>' +
@@ -110,7 +111,9 @@
       '<a class="sc-share-link" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareTitle) + '&url=' + encodeURIComponent(shareUrl) + '">Xでシェア</a>' +
       '<a class="sc-share-link" target="_blank" rel="noopener" href="https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(shareUrl) + '">LINEでシェア</a>' +
       '<button type="button" class="sc-share-link sc-share-copy">リンクをコピー</button>' +
-      '</div>';
+      '</div>' +
+      '<div class="sc-share-qr-wrap"><img class="sc-share-qr" src="img/qr-' + pageKey + '.svg" alt="このページのQRコード" width="148" height="148">' +
+      '<p class="sc-share-qr-caption">QRコードでも開けます</p></div>';
 
     document.body.appendChild(panel);
     document.body.appendChild(sharePanel);
