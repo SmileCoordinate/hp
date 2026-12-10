@@ -1,0 +1,172 @@
+/* サイト内検索＋シェアのフローティングボタンとパネル（全ページ共通） */
+.sc-fab {
+    position: fixed;
+    right: 14px;
+    z-index: 950;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: #FCFAF6;
+    color: #b06a1e;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 10px 10px 20px rgba(217, 207, 188, 0.9), -8px -8px 16px rgba(255, 255, 255, 0.9);
+    transition: transform 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+.sc-fab:active {
+    transform: scale(0.93);
+}
+.sc-search-fab {
+    width: 52px;
+    height: 52px;
+    bottom: calc(126px + env(safe-area-inset-bottom, 0px));
+}
+.sc-share-fab {
+    width: 44px;
+    height: 44px;
+    bottom: calc(188px + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 1300px) {
+    .sc-search-fab {
+        bottom: 24px;
+    }
+    .sc-share-fab {
+        bottom: 86px;
+    }
+}
+.sc-search-panel, .sc-share-panel {
+    position: fixed;
+    right: 14px;
+    bottom: calc(252px + env(safe-area-inset-bottom, 0px));
+    z-index: 951;
+    width: min(352px, calc(100vw - 28px));
+    max-height: min(62vh, 540px);
+    overflow-y: auto;
+    background: #FCFAF6;
+    color: #3d3a34;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 16px 40px rgba(110, 90, 60, 0.25);
+    padding: 14px 16px 16px;
+    font-family: "Zen Maru Gothic", sans-serif;
+}
+@media (min-width: 1300px) {
+    .sc-search-panel, .sc-share-panel {
+        bottom: 150px;
+    }
+}
+.sc-search-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+.sc-search-close, .sc-share-close {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    padding: 4px 8px;
+    font-size: 18px;
+    line-height: 1;
+}
+.sc-search-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid rgba(176, 106, 30, 0.35);
+    border-radius: 12px;
+    background: #fff;
+    color: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+.sc-search-hint {
+    margin: 10px 0 0;
+    font-size: 13px;
+    opacity: 0.8;
+}
+.sc-search-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+}
+.sc-search-chips-label {
+    font-weight: 700;
+    font-size: 13px;
+    margin-right: 2px;
+}
+.sc-search-chip {
+    padding: 6px 12px;
+    border: 1px solid rgba(176, 106, 30, 0.35);
+    border-radius: 999px;
+    background: #fff;
+    color: inherit;
+    cursor: pointer;
+    font-size: 13px;
+}
+.sc-search-status {
+    margin: 10px 0 0;
+    font-size: 13px;
+}
+.sc-search-results {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+}
+.sc-search-results a {
+    display: grid;
+    gap: 1px;
+    padding: 8px 10px;
+    border: 1px solid rgba(176, 106, 30, 0.2);
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    background: #fff;
+}
+.sc-search-result-page {
+    font-size: 11px;
+    opacity: 0.65;
+}
+.sc-search-result-title {
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+.sc-search-result-text {
+    font-size: 12px;
+    opacity: 0.8;
+}
+.sc-share-links {
+    display: grid;
+    gap: 8px;
+}
+.sc-share-link {
+    display: block;
+    text-align: center;
+    padding: 11px;
+    border: 1px solid rgba(176, 106, 30, 0.35);
+    border-radius: 999px;
+    background: #fff;
+    color: #3d3a34;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+    .sc-fab {
+        transition: none;
+    }
+}
