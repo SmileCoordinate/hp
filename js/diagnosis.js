@@ -669,6 +669,10 @@ async function sendToServer() {
       const formData = new URLSearchParams();
       formData.append("name", name);
       formData.append("website", document.getElementById("website")?.value || "");
+      formData.append("ageGroup", document.getElementById("ageGroup")?.value || "");
+      formData.append("gender", document.getElementById("gender")?.value || "");
+      formData.append("region", document.getElementById("region")?.value || "");
+      formData.append("format", document.getElementById("format")?.value || "");
       formData.append("address", address);
       formData.append("consultation", consultation); // 相談内容を送信
       formData.append("freeConsultation", freeConsultationCheckbox?.checked ? "希望する" : "希望しない"); // チェック有無を送信

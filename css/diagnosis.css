@@ -520,3 +520,48 @@ h2 {
     height: 1px;
     overflow: hidden;
 }
+
+/* 任意項目（年代・性別・地域・希望形式） */
+.apply-optional {
+    border-top: 1px dashed #E3DCCB;
+    margin-top: 6px;
+    padding-top: 20px;
+    margin-bottom: 20px;
+}
+.apply-optional-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+.apply-optional-note {
+    font-size: 1.3rem;
+    color: #6b665c;
+    margin: 6px 0 16px;
+}
+.apply-optional-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 14px;
+}
+.apply-field select {
+    width: 100%;
+    height: 52px;
+    box-sizing: border-box;
+    padding: 0 36px 0 14px;
+    background-color: #FCFAF6;
+    border: 1px solid #E3DCCB;
+    border-radius: 16px;
+    font-size: 1.6rem;
+    font-family: inherit;
+    color: #3d3a34;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A79E8E' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+}
+.apply-field select:focus {
+    border-color: #E8862E;
+    background-color: #FFFFFF;
+    outline: none;
+}
