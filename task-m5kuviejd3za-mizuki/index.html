@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>瑞樹の考えを共有する</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f1e5;color:#3d3a34;font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","Hiragino Sans",sans-serif;line-height:1.75}
+main{max-width:640px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:27px;margin:0 0 8px;line-height:1.35}
+.card{background:#fffdf9;border:1px solid #eadfc9;border-radius:22px;padding:22px 18px;margin:16px 0;box-shadow:0 10px 24px rgba(90,70,40,.08)}
+label{font-weight:700;color:#c25e10;display:block;margin:14px 0 6px}
+input,textarea{width:100%;font:inherit;font-size:17px;line-height:1.7;border:1px solid #d8c7a8;border-radius:16px;padding:14px;background:#fff}
+button{font:inherit;cursor:pointer;border-radius:999px;border:2px solid #3d3a34;background:#3d3a34;color:#fff;width:100%;font-weight:700;margin-top:16px;padding:12px 18px;font-size:17px;min-height:60px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active{transform:scale(.98)} button:disabled{opacity:.55}
+.msg{display:none;border-radius:16px;padding:14px 16px;margin-top:14px;background:#eef6e8;border:1px solid #cfe3c2}
+.msg.error{background:#fdeeee;border-color:#f2c9c9}
+.small{font-size:14px;color:#7a7264}
+.num{display:inline-block;background:#f3dfc2;color:#8a4b12;border-radius:999px;padding:2px 14px;font-weight:700;font-size:14px}
+h2{font-size:20px;margin:10px 0 8px}
+</style></head><body><main>
+<h1>瑞樹の考えを共有する</h1>
+<p>ここに書いた考えは、春子さんの画面の「考えの共有」へ発信者「瑞樹」として載ります。反映はMuseの確認（30分ごと、06:30〜21:30）で行います。</p>
+<section class="card">
+<label for="title">題</label>
+<input id="title" maxlength="200" placeholder="例：セミナーで大事にしたいこと">
+<label for="body">考え</label>
+<textarea id="body" rows="7" maxlength="3000" placeholder="母へ伝えたい考えを書いてください"></textarea>
+<button id="send">考えの共有へ送る</button>
+<div class="msg" id="msg"></div>
+</section>
+<h2>今載っている考え</h2>
+<div id="current"></div>
+<p class="small">このリンクは瑞樹専用です。春子さんへは渡さないでください。</p>
+</main><script>
+var ADMIN_KEY = "X3AGHHqL9ONLppHV3WwL6qU-y58olMJAD9XcA6OP0hA";
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbxg-E669gLZhN4XZP7xbLEGrF1_Qq9mz9AdFIIevDPYq8cgX2F2OSksGOZvk9x93XuOHQ/exec";
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+fetch('../task-fhsyyfs5vi5b/tasks.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+ document.getElementById('current').innerHTML=(d.shares||[]).map(function(sh){
+  return '<section class="card"><span class="num">'+esc(sh.date)+'　'+esc(sh.from)+'</span><h2>'+esc(sh.title)+'</h2><p>'+esc(sh.body)+'</p></section>';
+ }).join('');
+}).catch(function(){});
+document.getElementById('send').addEventListener('click',function(){
+ var btn=this,msg=document.getElementById('msg');
+ var title=document.getElementById('title').value.trim(),body=document.getElementById('body').value.trim();
+ if(!title||!body){msg.textContent='題と本文を書いてください。';msg.className='msg error';msg.style.display='block';return;}
+ btn.disabled=true;btn.textContent='送っています…';
+ fetch(ENDPOINT,{method:'POST',mode:'no-cors',credentials:'omit',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+  body:new URLSearchParams({key:ADMIN_KEY,type:'mizuki_share',title:title,bodyText:body}).toString()})
+ .then(function(){btn.disabled=false;btn.textContent='考えの共有へ送る';document.getElementById('title').value='';document.getElementById('body').value='';
+  msg.textContent='送りました。母画面への反映はMuseの確認（30分ごと）で行います。';msg.className='msg';msg.style.display='block';})
+ .catch(function(){btn.disabled=false;btn.textContent='考えの共有へ送る';msg.textContent='送れませんでした。もう一度試してください。';msg.className='msg error';msg.style.display='block';});
+});
+</script></body></html>
