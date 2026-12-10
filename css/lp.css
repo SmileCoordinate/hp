@@ -2548,3 +2548,40 @@ a, button {
 .accordion-item:active {
     background-color: #F3EDE2;
 }
+
+/* ===== PCレイアウト（1300px以上：main幅を広げ、ベント型グリッド） ===== */
+@media (min-width: 1300px) {
+    body {
+        --r-card: 36px;
+        --sec-py: 64px;
+    }
+    main > section h2 {
+        font-size: 30px;
+    }
+    main {
+        width: min(1120px, calc(100vw - 500px));
+        margin: 0 24px 0 auto;
+    }
+    .for-you, .about-mind, .about-us, .pricing, .contact, .faq, .voice, .service, .bento {
+        max-width: 1120px;
+    }
+    .bento {
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: auto;
+        width: calc(100% + 176px);
+        margin-left: -176px;
+        margin-right: 0;
+        max-width: none;
+    }
+    .bento-wide {
+        grid-column: span 2;
+    }
+    .bento-orange, .bento-card:nth-child(3) {
+        grid-column: span 2;
+    }
+    .voice ul, .for-you-list, .mind-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+}
