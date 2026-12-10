@@ -1110,11 +1110,6 @@ footer {
 .hero-cta-line { background: var(--sub); color: var(--text); border: 2px solid #06c755; }
 .hero-note { margin-top: 1.2rem; font-size: clamp(1.4rem, 1.36rem + 0.2vw, 1.6rem); }
 .hero-note a { color: var(--text); text-decoration: underline; }
-.voice-teaser { max-width: 72rem; margin: 0 auto; padding: 2rem 1rem; }
-.voice-teaser ul { list-style: none; display: grid; gap: 1rem; margin-top: 1.2rem; }
-.voice-teaser li { background: var(--sub); border-radius: 1rem; padding: 1.2rem 1.4rem; }
-.voice-teaser p { margin-top: 1rem; }
-.voice-teaser a { color: var(--text); text-decoration: underline; }
 .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; padding: 0.8rem 1rem calc(0.8rem + env(safe-area-inset-bottom)); background: rgba(253, 246, 234, 0.95); }
 .sticky-cta a { display: block; text-align: center; background: var(--text); color: var(--bg); border-radius: 999px; padding: 1rem; text-decoration: none; font-size: 1.6rem; }
 @media screen and (max-width: 1299px) {
@@ -1171,9 +1166,6 @@ main p a:not(.btn) {
 }
 
 .tab p,
-.voice-teaser p {
-    font-weight: 500;
-}
 
 @media (max-width: 768px) {
     .for-you,
@@ -1183,11 +1175,6 @@ main p a:not(.btn) {
         padding-right: 2%;
     }
 
-    .voice-teaser li {
-        width: 76%;
-        margin-left: auto;
-        margin-right: auto;
-    }
 
     .faq .accordion-wrap {
         width: 78%;
@@ -1291,9 +1278,6 @@ body::after {
 }
 
 /* ===== プレビューB：ベント型パーツ構成＋ガラスボタン ===== */
-.voice-teaser {
-    display: none;
-}
 
 .bento {
     display: grid;
