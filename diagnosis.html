@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SC 自分診断 | Smile Coordinate</title>
-    <meta name="description" content="Smile CoordinateのSC自分診断。質問に答えると、1〜2日で診断結果をお送りします。">
-    <meta property="og:title" content="SC 自分診断 | Smile Coordinate">
-    <meta property="og:description" content="質問に答えるだけの自分診断。結果は1〜2日でお送りします。">
+    <title>相談前の自分診断 | Smile Coordinate</title>
+    <meta name="description" content="Smile Coordinateの相談前の自分診断。質問に答えると、その場で結果が読めます。相談・申し込みは希望する方だけどうぞ。">
+    <meta property="og:title" content="相談前の自分診断 | Smile Coordinate">
+    <meta property="og:description" content="質問に答えるだけの自分診断。結果はその場で読めます。">
     <meta property="og:image" content="https://smilecoordinate.github.io/hp/img/sc_ogp.jpg">
     <meta property="og:url" content="https://smilecoordinate.github.io/hp/diagnosis.html">
     <meta property="og:type" content="website">
@@ -27,7 +27,7 @@
 <h1>
     Smile Coordinate
     <br>
-    <span>SC 自分診断ページ</span>
+    <span>相談前の自分診断</span>
 </h1>
 
     <div class="container">
@@ -42,21 +42,20 @@
                 <!-- 質問の選択肢が動的に挿入されます -->
             </ul>
             <p>
-                この診断は質問に回答した後に、お名前、メールアドレスなどの情報を送信していただき、折り返し1日～2日ほどで診断結果をお送りいたします。
+                質問に答えると、その場で結果が読めます。自分を知るための材料として、気軽にお使いください。
+                <br>
+                ※相談・申し込みを希望する方だけ、最後にフォームから送信してください。ここで答えた内容はそのまま伝わるので、改めて説明し直す必要はありません。
                 <br>
                 ※個人情報を含めた情報は、お客様の同意が無い場合では収集いたしません。
-                <br>
-                ※本格的な自分診断を希望される方は、お名前、メールアドレス、知りたいことについての詳細などを入力して送信してください。
-                確認でき次第、1日～2日ほどでこちらから折り返し連絡をいたします。
             </p>
         </div>
         <!-- 結果セクション -->
         <div id="result-container" style="display: none;">
-            <h2>回答内容</h2>
-            <p id="result-text">回答内容がここに表示されます</p>
             <div id="advice-container">
                 <p id="advice-content">アドバイス内容がここに表示されます</p>
             </div>
+            <h2>回答内容</h2>
+            <p id="result-text">回答内容がここに表示されます</p>
             <div id="contact-info">
                 <label><input type="text" id="name" placeholder="氏名を入力してください"></label><br>
                 <label><input type="email" id="address" placeholder="メールアドレスを入力してください"></label><br>
@@ -69,7 +68,7 @@
             <p>
                 ※これらの情報は送信されない限り収集されないのでご安心ください。
                 <br>
-                ※こちらからのご案内を希望される方は、氏名、連絡先アドレスを入力して「送信」をお願いいたします。
+                ※相談・申し込みを希望される方は、氏名、連絡先アドレスを入力して「送信」をお願いいたします。確認でき次第、1日～2日ほどでこちらから折り返し連絡をいたします。申し込み後、内容の確認で質問させていただくことがあります。
             </p>
             <button type="button" id="submit-button">送信</button>
             <button id="reload-button">もう一度診断する</button>

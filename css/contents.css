@@ -9,9 +9,25 @@ header {
 footer .img {
     display: flex;
     position: relative;
-    left: 2%;
-    width: 50px;
-    height: 50px;
+    left: 0;
+    width: fit-content;
+    height: auto;
+    margin: 0 auto 12px;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+}
+
+footer .img a {
+    display: inline-block;
+    flex: none;
+}
+
+footer .img img {
+    display: block;
+    position: static;
+    height: 36px;
+    width: auto;
 }
 
 .contents-form {
@@ -34,6 +50,8 @@ h1 {
 h2 {
     font-size: clamp(2.4rem, 1.561rem + 1.03vw, 2.8rem);
     position: relative;
+    font-family: "Zen Maru Gothic", sans-serif;
+    font-weight: 700;
 }
 
 h3 {
@@ -63,7 +81,7 @@ li {
 }
 
 .sentence {
-    padding: 10em 0;
+    padding: 64px 0;
 }
 
 .about-us h3 {
@@ -115,6 +133,10 @@ li {
 }
 
 @media screen and (min-width: 601px) and (max-width: 1299px) {
+    .sentence {
+        padding: 56px 0;
+    }
+
     .main-visual p {
         width: fit-content;
     }
@@ -147,7 +169,7 @@ li {
     }
 
     .sentence {
-        padding: 5em 0;
+        padding: 40px 0;
     }
 
 
