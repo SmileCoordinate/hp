@@ -56,21 +56,33 @@
             </div>
             <h2>回答内容</h2>
             <p id="result-text">回答内容がここに表示されます</p>
-            <div id="contact-info">
-                <label><input type="text" id="name" placeholder="氏名を入力してください"></label><br>
-                <label><input type="email" id="address" placeholder="メールアドレスを入力してください"></label><br>
-                <textarea id="consultation" placeholder="相談したい事があればご記入お願いします"></textarea>
-                <br>
-                <label><input type="checkbox" name="agree" value="agreement">
-                    プライバシーポリシーに同意する「こちらをご覧ください<a href="policy.html" target="_blank">SitePolicy</a>」
-                </label>
+            <div class="apply-card">
+                <h2 class="apply-title">相談・申し込みフォーム</h2>
+                <p class="apply-lead">希望する方のみ送信してください。ここで答えた内容も一緒に届きます。</p>
+                <div id="contact-info">
+                    <div class="apply-field">
+                        <label for="name">氏名 <span class="req">必須</span></label>
+                        <input type="text" id="name" placeholder="例）山田 花子" autocomplete="name">
+                    </div>
+                    <div class="apply-field">
+                        <label for="address">メールアドレス <span class="req">必須</span></label>
+                        <input type="email" id="address" placeholder="例）example@mail.com" autocomplete="email">
+                    </div>
+                    <div class="apply-field">
+                        <label for="consultation">相談したい事</label>
+                        <textarea id="consultation" placeholder="相談したい事があればご記入ください"></textarea>
+                    </div>
+                    <label class="apply-consent"><input type="checkbox" name="agree" value="agreement">
+                        <span>プライバシーポリシーに同意する（<a href="policy.html" target="_blank">SitePolicy</a>）</span>
+                    </label>
+                </div>
+                <p class="apply-notes">
+                    ※これらの情報は送信されない限り収集されません。
+                    <br>
+                    ※確認でき次第、1日〜2日ほどでこちらから折り返し連絡をいたします。申し込み後、内容の確認で質問させていただくことがあります。
+                </p>
+                <button type="button" id="submit-button">送信する</button>
             </div>
-            <p>
-                ※これらの情報は送信されない限り収集されないのでご安心ください。
-                <br>
-                ※相談・申し込みを希望される方は、氏名、連絡先アドレスを入力して「送信」をお願いいたします。確認でき次第、1日～2日ほどでこちらから折り返し連絡をいたします。申し込み後、内容の確認で質問させていただくことがあります。
-            </p>
-            <button type="button" id="submit-button">送信</button>
             <button id="reload-button">もう一度診断する</button>
         </div>
     </div>
