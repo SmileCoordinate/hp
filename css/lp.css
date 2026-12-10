@@ -1909,3 +1909,11 @@ body::after {
 .photo-part {
     margin-bottom: 30px;
 }
+
+/* ===== ピルとボタンの幅・位置を統一 ===== */
+.fv-pill {
+    display: block;
+    width: 80%;
+    margin-inline: auto;
+    text-align: center;
+}
