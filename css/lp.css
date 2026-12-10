@@ -2213,3 +2213,28 @@ body::after {
 .fv-back {
     background: #F3D9B8;
 }
+
+/* ===== 料金の申込ボタンを他と同じ形に統一 ===== */
+.pricing-cta .hero-cta-main {
+    display: inline-block;
+    padding: 16px 48px;
+    border-radius: 999px;
+    font-size: 1.7rem;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 12px;
+}
+
+/* ===== 申込ボタンをトレースした形に統一（背景と同色＋二重の影） ===== */
+.hero-cta-main {
+    background: #FCFAF6;
+    color: #3d3a34;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 28px;
+    box-shadow: 18px 18px 30px rgba(217, 207, 188, 0.9), -12px -12px 24px rgba(255, 255, 255, 0.9);
+}
+.sticky-cta a {
+    background: #FCFAF6;
+    color: #3d3a34;
+    box-shadow: 0 -8px 22px rgba(190, 175, 150, 0.45);
+}
