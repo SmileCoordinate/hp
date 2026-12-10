@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>瑞樹の考えを共有する</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet"><style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box}
 body{font-size:12px;margin:0;color:#3a3630;font-family:"Zen Kaku Gothic New","Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;line-height:1.85;
 background:
@@ -14,18 +14,18 @@ background:
  linear-gradient(165deg,#eef3f1 0%,#f7f1e5 52%,#f3e9dc 100%);
 background-attachment:fixed;min-height:100dvh}
 main{max-width:640px;margin:0 auto;padding:32px 22px 56px}
-h1{font-size:18px;margin:0 0 8px;line-height:1.35}
+h1{font-size:1.5em;margin:0 0 8px;line-height:1.35}
 .card{background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,253,249,.42) 55%,rgba(246,236,222,.5));-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.85);border-radius:26px;padding:28px 24px;margin:24px 0;box-shadow:14px 18px 36px rgba(96,78,52,.20),-8px -8px 24px rgba(255,255,255,.75),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(190,165,130,.25)}
 label{font-weight:700;color:#c25e10;display:block;margin:14px 0 6px}
-input,textarea{width:100%;font:inherit;font-size:12px;line-height:1.7;border:1px solid rgba(216,199,168,.85);border-radius:16px;padding:14px;background:rgba(255,255,255,.72)}
+input,textarea{width:100%;font:inherit;font-size:1em;line-height:1.7;border:1px solid rgba(216,199,168,.85);border-radius:16px;padding:14px;background:rgba(255,255,255,.72)}
 input:focus,textarea:focus{outline:2px solid rgba(232,132,44,.65);outline-offset:1px;background:rgba(255,255,255,.9)}
-button{font:inherit;cursor:pointer;border-radius:999px;border:none;background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(238,226,208,.6));color:#3a3630;box-shadow:8px 10px 22px rgba(96,78,52,.24),-7px -7px 18px rgba(255,255,255,.9),inset 0 1px 0 rgba(255,255,255,.95);width:100%;font-weight:700;margin-top:16px;padding:12px 18px;font-size:12px;min-height:60px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;cursor:pointer;border-radius:999px;border:none;background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(238,226,208,.6));color:#3a3630;box-shadow:8px 10px 22px rgba(96,78,52,.24),-7px -7px 18px rgba(255,255,255,.9),inset 0 1px 0 rgba(255,255,255,.95);width:100%;font-weight:700;margin-top:16px;padding:12px 18px;font-size:1em;min-height:60px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button:active{transform:translateY(1px);box-shadow:inset 5px 6px 14px rgba(96,78,52,.22),inset -5px -5px 12px rgba(255,255,255,.85)} button:disabled{opacity:.55}
 .msg{display:none;border-radius:16px;padding:14px 16px;margin-top:14px;background:#eef6e8;border:1px solid #cfe3c2}
 .msg.error{background:#fdeeee;border-color:#f2c9c9}
 .small{font-size:14px;color:#7a7264}
 .num{display:inline-block;background:rgba(255,224,196,.72);border:1px solid rgba(255,255,255,.8);color:#8a4b12;border-radius:999px;padding:3px 14px;font-weight:700;font-size:14px}
-h2{font-size:15px;margin:10px 0 8px}
+h2{font-size:1.2em;margin:10px 0 8px}
 
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
   @keyframes fadein{from{opacity:0}to{opacity:1}}
@@ -46,8 +46,10 @@ h2{font-size:15px;margin:10px 0 8px}
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
   }
-</style></head><body><main>
+.row{display:flex;gap:10px}.row button{flex:1;min-height:48px}
+</style></head><body data-base-fs="12"><main>
 <h1>瑞樹の考えを共有する</h1>
+
 <h2>春子さんからの返答</h2>
 <div id="replies"><section class="card"><p>読み込んでいます…</p></section></div>
 <p>ここに書いた考えは、春子さんの画面の「考えの共有」へ発信者「瑞樹」として載ります。反映はMuseの確認（30分ごと、06:30〜21:30）で行います。</p>
@@ -86,6 +88,21 @@ h2{font-size:15px;margin:10px 0 8px}
 <h2>今載っている考え</h2>
 <div id="current"></div>
 <p class="small">このリンクは瑞樹専用です。春子さんへは渡さないでください。</p>
+<section class="card" id="font-settings">
+<span class="num">文字の設定</span>
+<p class="small">大きさ</p>
+<div class="row" id="fs-row">
+<button type="button" data-fs="small">小</button>
+<button type="button" data-fs="normal">標準</button>
+<button type="button" data-fs="large">大</button>
+</div>
+<p class="small">書体</p>
+<div class="row" id="ff-row">
+<button type="button" data-ff="zen">Zen Kaku</button>
+<button type="button" data-ff="mplus">M PLUS 1p</button>
+<button type="button" data-ff="noto">Noto Sans</button>
+</div>
+</section>
 </main><script>
 var ADMIN_KEY = "X3AGHHqL9ONLppHV3WwL6qU-y58olMJAD9XcA6OP0hA";
 var ENDPOINT = "https://script.google.com/macros/s/AKfycbxg-E669gLZhN4XZP7xbLEGrF1_Qq9mz9AdFIIevDPYq8cgX2F2OSksGOZvk9x93XuOHQ/exec";
@@ -160,4 +177,23 @@ document.getElementById('schSend').addEventListener('click',function(){
   msg.textContent='送りました。母画面への反映はMuseの確認（30分ごと）で行います。';msg.className='msg';msg.style.display='block';})
  .catch(function(){btn.disabled=false;btn.textContent='予定を共有する';msg.textContent='送れませんでした。もう一度試してください。';msg.className='msg error';msg.style.display='block';});
 });
+
+(function(){
+ var key='fontSettings:'+location.pathname;
+ var base=parseInt(document.body.dataset.baseFs||'16',10);
+ var fonts={zen:'"Zen Kaku Gothic New","Noto Sans JP",sans-serif',mplus:'"M PLUS 1p","Noto Sans JP",sans-serif',noto:'"Noto Sans JP",sans-serif'};
+ var sizes={small:base-2,normal:base,large:base+3};
+ var cur={fs:'normal',ff:'zen'};
+ try{var saved=JSON.parse(localStorage.getItem(key)||'null');if(saved)cur=saved;}catch(e){}
+ function apply(){
+  document.body.style.fontSize=sizes[cur.fs]+'px';
+  document.body.style.fontFamily=fonts[cur.ff];
+  document.querySelectorAll('#fs-row button').forEach(function(b){b.classList.toggle('selected',b.dataset.fs===cur.fs);});
+  document.querySelectorAll('#ff-row button').forEach(function(b){b.classList.toggle('selected',b.dataset.ff===cur.ff);});
+  try{localStorage.setItem(key,JSON.stringify(cur));}catch(e){}
+ }
+ document.querySelectorAll('#fs-row button').forEach(function(b){b.addEventListener('click',function(){cur.fs=b.dataset.fs;apply();});});
+ document.querySelectorAll('#ff-row button').forEach(function(b){b.addEventListener('click',function(){cur.ff=b.dataset.ff;apply();});});
+ apply();
+})();
 </script></body></html>
