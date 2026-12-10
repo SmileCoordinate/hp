@@ -193,3 +193,15 @@
     font-size: 12px;
     opacity: 0.75;
 }
+
+/* 固定バーがないページでは下端に置く */
+body.sc-no-bar .sc-search-fab {
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+body.sc-no-bar .sc-share-fab {
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+}
+body.sc-no-bar .sc-search-panel,
+body.sc-no-bar .sc-share-panel {
+    bottom: calc(150px + env(safe-area-inset-bottom, 0px));
+}

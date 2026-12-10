@@ -67,6 +67,7 @@
 
   function build() {
     if (document.querySelector('.sc-search-fab')) return;
+    if (!document.querySelector('.sticky-cta')) document.body.classList.add('sc-no-bar');
 
     var searchFab = document.createElement('button');
     searchFab.type = 'button';
