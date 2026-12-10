@@ -20,6 +20,8 @@ button:active{transform:scale(.98)} button:disabled{opacity:.55}
 h2{font-size:20px;margin:10px 0 8px}
 </style></head><body><main>
 <h1>瑞樹の考えを共有する</h1>
+<h2>春子さんからの返答</h2>
+<div id="replies"><section class="card"><p>読み込んでいます…</p></section></div>
 <p>ここに書いた考えは、春子さんの画面の「考えの共有」へ発信者「瑞樹」として載ります。反映はMuseの確認（30分ごと、06:30〜21:30）で行います。</p>
 <section class="card">
 <label for="title">題</label>
@@ -45,6 +47,28 @@ h2{font-size:20px;margin:10px 0 8px}
 var ADMIN_KEY = "X3AGHHqL9ONLppHV3WwL6qU-y58olMJAD9XcA6OP0hA";
 var ENDPOINT = "https://script.google.com/macros/s/AKfycbxg-E669gLZhN4XZP7xbLEGrF1_Qq9mz9AdFIIevDPYq8cgX2F2OSksGOZvk9x93XuOHQ/exec";
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+window.__adminData = function(d){
+ var el=document.getElementById('replies');
+ if(!d || !d.ok){el.innerHTML='<section class="card"><p>返答を読み込めませんでした。開き直してください。</p></section>';return;}
+ var html='';
+ (d.replies||[]).slice().reverse().forEach(function(r){
+  html+='<section class="card"><span class="num">'+esc(r[0])+'</span><h2>'+esc(r[1])+'</h2><p><strong>'+esc(r[2])+'</strong>'+(r[4]?'　'+esc(r[4]):'')+'</p>'+(r[5]?'<p class="small">Museの調整案：'+esc(r[5])+'</p>':'')+'</section>';
+ });
+ (d.shares||[]).forEach(function(sh){
+  if(sh[7]) html+='<section class="card"><span class="num">'+esc(sh[8]||'')+'　考えの共有</span><h2>'+esc(sh[3])+'</h2><p><strong>'+esc(sh[7])+'</strong>'+(sh[9]?'　'+esc(sh[9]):'')+'</p></section>';
+ });
+ (d.memos||[]).slice().reverse().forEach(function(m){
+  html+='<section class="card"><span class="num">'+esc(m[0])+'　'+esc(m[1])+'</span><p>'+esc(m[2])+'</p></section>';
+ });
+ (d.schedules||[]).forEach(function(sc){
+  if(sc[7]==='承認待ち') html+='<section class="card"><span class="num">予定の追加希望</span><h2>'+esc(sc[1])+' '+esc(sc[2])+' '+esc(sc[4])+'</h2><p>'+esc(sc[5])+'</p></section>';
+ });
+ el.innerHTML=html||'<section class="card"><p>まだ返答はありません。</p></section>';
+};
+var __script=document.createElement('script');
+__script.src=ENDPOINT+'?admin='+encodeURIComponent(ADMIN_KEY)+'&callback=__adminData&t='+Date.now();
+__script.onerror=function(){document.getElementById('replies').innerHTML='<section class="card"><p>返答を読み込めませんでした。開き直してください。</p></section>';};
+document.body.appendChild(__script);
 fetch('../task-fhsyyfs5vi5b/tasks.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
  document.getElementById('current').innerHTML=(d.shares||[]).map(function(sh){
   return '<section class="card"><span class="num">'+esc(sh.date)+'　'+esc(sh.from)+'</span><h2>'+esc(sh.title)+'</h2><p>'+esc(sh.body)+'</p></section>';
