@@ -2479,3 +2479,72 @@ body::after {
     border: 1px solid rgba(255, 255, 255, 0.9);
     box-shadow: var(--shadow-up-s);
 }
+
+/* ===== アニメーションを落ち着かせる ===== */
+.fade_bottom {
+    filter: none;
+    transform: translateY(8px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+.fade_bottom.visible {
+    transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+    .fade_bottom {
+        transform: none;
+        transition: none;
+    }
+}
+body .bg {
+    animation: none;
+}
+.img--start {
+    animation: none;
+}
+.deco-sparkle {
+    animation: none;
+}
+.tab h2::after {
+    animation: none;
+}
+.hero-cta-main::after, .hero-cta-line::after {
+    animation: none;
+}
+main > section.fade_bottom.visible {
+    animation: none;
+}
+.fade_bottom.visible h2,
+.fade_bottom.visible li,
+.fade_bottom.visible .accordion-wrap,
+.fade_bottom.visible .bento-card {
+    animation: none;
+}
+
+/* ===== クリック（タップ）の反応 ===== */
+a, button {
+    -webkit-tap-highlight-color: transparent;
+}
+.hero-cta-main, .hero-cta-line, .btn, .button, .submit-btn, .sticky-cta > a {
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.hero-cta-main:active, .hero-cta-line:active, .btn:active, .button:active, .submit-btn:active, .sticky-cta > a:active {
+    transform: scale(0.97);
+}
+.bento-card {
+    transition: transform 0.15s ease;
+}
+.bento-card:active {
+    transform: scale(0.98);
+}
+.sticky-cta .sticky-nav a {
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.sticky-cta .sticky-nav a:active {
+    transform: scale(0.93);
+}
+.accordion-item {
+    transition: background-color 0.2s ease;
+}
+.accordion-item:active {
+    background-color: #F3EDE2;
+}

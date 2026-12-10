@@ -72,8 +72,6 @@ document.addEventListener('DOMContentLoaded', function () {
         elementsToShow.forEach(el => {
             if (isVisible(el)) {
                 el.classList.add('visible');
-            } else {
-                el.classList.remove('visible');
             }
         });
         ticking = false;
