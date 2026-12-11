@@ -2671,3 +2671,37 @@ a, button {
     font-weight: 700;
     color: #C25E10;
 }
+
+/* ===== カード反応の強化（ワクワク感：浮き・影・光・チップの弾み） ===== */
+@media (hover: hover) {
+    .bento-card {
+        transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .bento-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 22px 40px rgba(140, 105, 50, 0.20), inset 0 0 0 1px rgba(255, 201, 138, 0.55), inset 0 -18px 30px rgba(253, 161, 68, 0.14);
+    }
+    .bento-card .card-chip {
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .bento-card:hover .card-chip {
+        transform: translateY(-3px) rotate(-6deg) scale(1.08);
+    }
+    .voice li, .for-you-list li, .mind-list li {
+        transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .voice li:hover, .for-you-list li:hover, .mind-list li:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 34px rgba(140, 105, 50, 0.16);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .bento-card, .bento-card .card-chip,
+    .voice li, .for-you-list li, .mind-list li {
+        transition: none;
+    }
+    .bento-card:hover, .bento-card:hover .card-chip,
+    .voice li:hover, .for-you-list li:hover, .mind-list li:hover {
+        transform: none;
+    }
+}

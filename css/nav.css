@@ -1,126 +1,136 @@
+/* PCメニュー：ガラス展開レール（1300px以上でのみ表示） */
 .navigation {
    display: block;
    position: fixed;
-   height: 100vh;
-   width: 70px;
-   top: 0;
-   background: linear-gradient(300deg, rgba(124, 242, 255, 0.23), rgba(225, 255, 215, 0.13) 22%, rgba(129, 255, 143, 0.3)38%, rgba(255, 255, 255, 0.13) 74%, rgba(255, 175, 216, 0.3)100%);
-   border: 10px solid var(--sub);
-   transition: width 0.5s ease-in-out;
-   border-top-right-radius: 20px;
-   border-bottom-right-radius: 20px;
+   left: 16px;
+   top: 16px;
+   bottom: 16px;
+   width: 72px;
+   background: linear-gradient(160deg, rgba(255, 255, 255, 0.58), rgba(253, 243, 228, 0.46) 55%, rgba(255, 224, 196, 0.52));
+   border: 1px solid rgba(255, 255, 255, 0.78);
+   border-radius: 28px;
+   transition: width 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
    z-index: 9998;
-   -webkit-backdrop-filter: blur(4px);
-   backdrop-filter: blur(8px);
-   background-size: 150% 150%;
+   -webkit-backdrop-filter: blur(18px) saturate(1.4);
+   backdrop-filter: blur(18px) saturate(1.4);
    overflow: hidden;
-   box-shadow: 1px 5px 5px rgba(46, 46, 46, 0.35), inset 1px 1px 5px rgba(46, 46, 46, 0.35);
+   box-shadow: 0 18px 40px rgba(110, 122, 145, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.navigation:hover,
+.navigation:focus-within {
+   width: 260px;
+}
+
+.navigation ul {
+   display: block;
+   margin: 0;
+   padding: 18px 10px;
 }
 
 .navigation img {
-   position: relative;
-   width: 50px;
-   left: -3px;
-   margin-top: -5vmin;
-   margin-bottom: 5vmin;
+   display: block;
+   position: static;
+   width: 44px;
+   height: auto;
+   margin: 2px auto 18px;
 }
 
-.navigation:hover {
-   width: 300px;
-   background: linear-gradient(300deg, rgb(197, 243, 248), rgb(238, 252, 233) 22%, rgb(205, 250, 211) 38%, rgb(255, 255, 255) 74%, rgb(252, 214, 232) 100%);
-}
-.navigation ul {
-   display: block;
-   position: absolute;
-   top: 14vmin;
-   left: 10%;
-   width: 100%;
-}
 .navigation ul li {
    list-style: none;
    display: block;
    position: relative;
-   width: 92%;
-   border-top-left-radius: 20px;
-   border-bottom-left-radius: 20px;
+   width: 100%;
+   margin: 4px 0;
+}
 
-}
-.nav-bot {
-   font-weight: bold;
-   padding: 0.25rem 0.5rem;
-}
 .navigation ul li a,
 .navigation ul li .nav-bot {
    font-family: "Yomogi", cursive;
    position: relative;
    text-decoration: none;
    color: var(--text);
-   width: 100%;
    display: flex;
    align-items: center;
-   transition: all 0.3s ease-in-out;
+   height: 52px;
+   padding: 0 6px;
+   border-radius: 999px;
+   overflow: hidden;
+   transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
-.navigation ul li:hover {
-   transform: scale(1.1);
-   background-color: rgba(213, 206, 194, 0.5);
+
+.navigation ul li a:focus-visible {
+   outline: 2px solid #E8862E;
+   outline-offset: 2px;
 }
-/* .active */
-.navigation ul li.active {
-   background-color: var(--sub) !important;
-   transition: box-shadow 0.5s ease-in-out;
-   box-shadow: 1px 1px 5px rgba(46, 46, 46, 0.35);
-   z-index: 100;
+
+.navigation ul li:hover a,
+.navigation ul li:hover .nav-bot {
+   background-color: rgba(255, 255, 255, 0.68);
+   transform: translateY(-2px);
+   box-shadow: 0 8px 18px rgba(140, 105, 50, 0.16);
 }
-.navigation ul li.active:hover {
-   transform: scale(1);
+
+/* 選択中：ピーチのピル */
+.navigation ul li.active a,
+.navigation ul li.active .nav-bot {
+   background: linear-gradient(160deg, #FFC98A, #FDA144);
+   color: #5b3a12;
+   box-shadow: 0 10px 22px rgba(232, 134, 46, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
-.navigation ul li.active .nav-bot::before,
-.navigation ul li.active .nav-bot::after,
-.navigation ul li.active a::before,
-.navigation ul li.active a::after {
-   content: "";
-   position: absolute;
-   width: 45px;
-   height: 50px;
-   right: 0;
-   border-radius: 40%;
-   box-shadow: 25px 15px 0 var(--sub);
-}
-.navigation ul li.active .nav-bot::before,
-.navigation ul li.active a::before {
-   top: -49px;
-}
-.navigation ul li.active .nav-bot::after,
-.navigation ul li.active a::after {
-   bottom: -49px;
-   box-shadow: 25px -15px 0 var(--sub);
-}
+
 .navigation ul li a .icon,
 .navigation ul li .nav-bot .icon {
-   display: block;
-   min-width: 35px;
-   height: 60px;
-   line-height: 70px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   min-width: 40px;
+   height: 52px;
    text-align: center;
+   flex: none;
 }
+
 .navigation ul li a .icon ion-icon,
 .navigation ul li .nav-bot .icon ion-icon {
-   font-size: 2.4rem;
-   transition: transform 0.3s ease-in-out;
+   font-size: 24px;
+   transition: transform 0.25s ease;
 }
-.navigation .title {
-   font-size: 1.8rem;
-}
-.navigation ul li a .title,
-.navigation ul li .nav-bot .title {
-   height: 60px;
-   padding-left: 7px;
-   line-height: 60px;
-   white-space: nowrap;
-}
+
 .navigation ul li:hover .icon ion-icon {
-   transform: scale(1.25);
+   transform: scale(1.18) rotate(-4deg);
 }
+
 .navigation ul li.active .icon ion-icon {
-   transform: scale(1.5);
+   transform: scale(1.15);
+}
+
+.navigation .title {
+   font-size: 16px;
+   white-space: nowrap;
+   opacity: 0;
+   transform: translateX(-6px);
+   transition: opacity 0.22s ease 0.05s, transform 0.22s ease 0.05s;
+}
+
+.navigation:hover .title,
+.navigation:focus-within .title {
+   opacity: 1;
+   transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .navigation,
+   .navigation ul li a,
+   .navigation ul li .nav-bot,
+   .navigation .title,
+   .navigation ul li a .icon ion-icon,
+   .navigation ul li .nav-bot .icon ion-icon {
+      transition: none;
+   }
+
+   .navigation ul li:hover a,
+   .navigation ul li:hover .nav-bot,
+   .navigation ul li:hover .icon ion-icon {
+      transform: none;
+   }
 }
