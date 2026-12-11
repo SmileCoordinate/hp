@@ -2705,3 +2705,13 @@ a, button {
         transform: none;
     }
 }
+
+/* PCガラスメニューの表示範囲拡大（1100〜1299pxでも表示し、ハンバーガーは隠す） */
+@media (min-width: 1100px) and (max-width: 1299px) {
+    .navigation.pc {
+        display: block !important;
+    }
+    #navArea {
+        display: none !important;
+    }
+}
