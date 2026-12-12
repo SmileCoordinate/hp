@@ -111,7 +111,27 @@
   });
 
   var initial = indexFromHash();
-  activate(initial >= 0 ? initial : 0, false);
+  if (initial >= 0) {
+    activate(initial, false);
+  } else if (window.matchMedia('(min-width: 1100px)').matches) {
+    // PCではクリックするまで内容を表示せず、1画面に収める（228-B）
+    sections.forEach(function (s) { s.hidden = true; });
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-selected', 'false');
+      b.tabIndex = 0;
+    });
+    var hint = document.createElement('p');
+    hint.className = 'plate-hint';
+    hint.textContent = 'カードを選ぶと、ここに内容が表示されます。';
+    display.appendChild(hint);
+    var origActivate = activate;
+    activate = function (i, scroll) {
+      if (hint.parentNode) hint.parentNode.removeChild(hint);
+      origActivate(i, scroll);
+    };
+  } else {
+    activate(0, false);
+  }
   if (initial >= 0) {
     requestAnimationFrame(function () {
       plate.scrollIntoView({ block: 'start' });
