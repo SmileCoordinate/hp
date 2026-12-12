@@ -2894,3 +2894,68 @@ a, button {
         width: min(1120px, calc(100vw - 200px));
     }
 }
+
+/* godrich型の改善（224-B、769px以上。スマホ不変） */
+@media (min-width: 769px) {
+    /* 影と角丸の統一、プレートのくぼみ感を強める */
+    .plate {
+        box-shadow: inset 0 4px 18px rgba(166, 152, 128, 0.45),
+                    inset 0 -3px 8px rgba(255, 255, 255, 0.95),
+                    0 22px 44px rgba(110, 122, 145, 0.16);
+    }
+    .plate-tray {
+        box-shadow: inset 0 5px 18px rgba(166, 152, 128, 0.50),
+                    inset 0 -3px 8px rgba(255, 255, 255, 0.95);
+    }
+    .bento-card, .plate-card {
+        border-radius: 28px;
+        box-shadow: 0 14px 30px rgba(166, 152, 128, 0.30),
+                    0 3px 8px rgba(166, 152, 128, 0.20);
+    }
+    /* ベント主役カードを大きく */
+    .bento-wide {
+        padding: 36px 34px;
+    }
+    .bento-wide h3 {
+        font-size: 2.6rem;
+    }
+    /* 見出しと余白の統一 */
+    .plate-panel h2 {
+        margin-top: 8px;
+        margin-bottom: 28px;
+    }
+    /* CTAの柔らかい光 */
+    .hero-cta-main, .sticky-cta a {
+        box-shadow: 0 10px 28px rgba(253, 161, 68, 0.50),
+                    0 0 0 6px rgba(255, 201, 138, 0.22);
+    }
+    /* 料金：継続プランのカードだけ深く浮かせる */
+    .pricing-card:nth-of-type(2) {
+        transform: translateY(-4px);
+        border: 1px solid rgba(201, 162, 75, 0.55);
+        box-shadow: 0 26px 52px rgba(166, 152, 128, 0.42),
+                    0 6px 14px rgba(166, 152, 128, 0.24);
+    }
+}
+@media (min-width: 1100px) {
+    /* ヒーロー下の単一CTA（申込を主役に、LINEは副次に） */
+    .main-visual.mobile .hero-cta {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+    }
+    .main-visual.mobile .hero-cta-main {
+        min-width: 340px;
+        text-align: center;
+        font-size: 1.9rem;
+        padding: 18px 36px;
+    }
+    .main-visual.mobile .hero-cta-line {
+        background: transparent;
+        box-shadow: none;
+        border: none;
+        text-decoration: underline;
+        font-size: 1.5rem;
+        padding: 6px 12px;
+    }
+}
