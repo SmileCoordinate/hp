@@ -2877,3 +2877,20 @@ a, button {
     position: relative;
     z-index: 2;
 }
+
+/* 1100px以上：本文を中央配置にし左空白を解消 */
+@media (min-width: 1100px) {
+    main {
+        width: min(1120px, calc(100vw - 200px));
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+@media (min-width: 1100px) and (max-width: 1299px) {
+    .sticky-cta {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: min(1120px, calc(100vw - 200px));
+    }
+}
