@@ -2784,3 +2784,96 @@ a, button {
         width: min(1120px, calc(100vw - 340px));
     }
 }
+
+/* プレート＋タブ式表示（218-B、godrich型：プレート状カード・柔らかい影） */
+.plate {
+    margin: 24px 12px;
+    padding: 18px 14px 22px;
+    border-radius: 36px;
+    background: linear-gradient(160deg, #F7F1E6, #F1E7D7);
+    box-shadow: inset 0 2px 10px rgba(166, 152, 128, 0.35),
+                inset 0 -2px 6px rgba(255, 255, 255, 0.9),
+                0 18px 36px rgba(110, 122, 145, 0.14);
+}
+.plate-tray {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 28px;
+    background: rgba(255, 253, 249, 0.55);
+    box-shadow: inset 0 3px 12px rgba(166, 152, 128, 0.40),
+                inset 0 -2px 6px rgba(255, 255, 255, 0.95);
+}
+.plate-card {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    padding: 14px 10px;
+    background: linear-gradient(160deg, #FFFDF9, #FAF3E6);
+    box-shadow: 0 8px 18px rgba(166, 152, 128, 0.30),
+                0 2px 5px rgba(166, 152, 128, 0.22);
+    color: #5b4a33;
+    font-size: 1.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 250ms ease, box-shadow 250ms ease, background 250ms ease;
+}
+.plate-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 26px rgba(166, 152, 128, 0.34),
+                0 3px 7px rgba(166, 152, 128, 0.22);
+}
+.plate-card:focus-visible {
+    outline: 3px solid #E8862E;
+    outline-offset: 2px;
+}
+.plate-card.is-active {
+    transform: translateY(-4px);
+    background: linear-gradient(160deg, #FFC98A, #FDA144);
+    color: #5b3a12;
+    font-weight: 700;
+    box-shadow: 0 16px 30px rgba(253, 161, 68, 0.42),
+                0 3px 8px rgba(166, 152, 128, 0.25);
+}
+.plate-display {
+    margin-top: 16px;
+}
+.plate-panel {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+.plate-panel[hidden] {
+    display: none;
+}
+.plate-panel-in {
+    animation: plate-panel-in 280ms ease;
+}
+@keyframes plate-panel-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .plate-card { transition: none; }
+    .plate-panel-in { animation: none; }
+}
+@media (min-width: 769px) {
+    .plate-tray {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+@media (min-width: 1100px) {
+    .plate {
+        margin: 32px 0;
+        padding: 24px 22px 28px;
+        border-radius: 44px;
+    }
+    .plate-card {
+        font-size: 1.6rem;
+        padding: 16px 12px;
+    }
+}
+.plate {
+    position: relative;
+    z-index: 2;
+}
