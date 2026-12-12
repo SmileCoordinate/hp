@@ -2740,3 +2740,47 @@ a, button {
         margin-right: auto;
     }
 }
+
+/* 1100px以上：上部ヒーロー＋カードグリッドの統一構造（216-B） */
+@media (min-width: 1100px) {
+    .main-visual.pc, .main--top--img.pc {
+        display: none !important;
+    }
+    .main-visual.mobile {
+        display: block !important;
+        width: auto;
+        max-width: 560px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    main {
+        width: min(1120px, calc(100vw - 340px));
+        margin: 0 24px 0 auto;
+    }
+    .bento {
+        grid-template-columns: repeat(3, 1fr);
+        width: auto;
+        margin-left: 0;
+        margin-right: 0;
+        max-width: none;
+    }
+    .bento-wide, .bento-orange, .bento-card:nth-child(3) {
+        grid-column: auto;
+    }
+    .bento-wide {
+        grid-column: span 2;
+    }
+    .for-you, .about-mind, .about-us, .pricing, .contact, .faq, .voice, .service {
+        max-width: 960px;
+    }
+    .voice ul, .for-you-list, .mind-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+}
+@media (min-width: 1100px) and (max-width: 1299px) {
+    .sticky-cta {
+        width: min(1120px, calc(100vw - 340px));
+    }
+}
